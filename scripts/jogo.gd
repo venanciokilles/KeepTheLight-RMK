@@ -33,7 +33,7 @@ func _ready() -> void:
 ## O farol apagado, visto da trilha, com a neve caindo.
 func mostrar_menu() -> void:
 	tela.preto = 1.0; jogador.travado = true; jogador.visible = false; jogador.process_mode = Node.PROCESS_MODE_DISABLED; jogador.sem_luz = true
-	var n := Node3D.new(); add_child(n); n.global_position = Vector3(17, 21.6, 30); _vista = CenaCamera.criar(self, n, Vector3.ZERO, 0.62, 52.0); _vista.inclina = 0.24; _vista.limite = Vector2(0.05, 0.03); _vista.solta = Vector2.ZERO
+	var n := Node3D.new(); add_child(n); n.global_position = Vector3(17, 21.6, 30); _vista = CenaCamera.criar(self, n, Vector3.ZERO, 0.69, 52.0); _vista.inclina = 0.24; _vista.limite = Vector2(0.05, 0.03); _vista.solta = Vector2.ZERO
 	Voz.musica("musica_menu", -10.0, 3.0); tela.menu(); await tela.escurecer(0.0, 3.5)
 
 func _continuar() -> void:

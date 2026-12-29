@@ -102,10 +102,10 @@ func cena_6() -> void:
 	var fala := [0]
 	while true:
 		await quadro(); _ver_figura(get_process_delta_time())
-		if fala[0] == 0 and _olhou > 0.9: fala[0] = 1; _grita(fala)
+		if fala[0] == 0 and _olhou > 0.9: fala[0] = 1; mundo.farol.segura = true; _grita(fala)
 		if fala[0] == 2 and not mundo.farol.ilumina(mundo.figura.global_position): break
 	jg.foco = 0.0; mundo.figura_presente = false; Ilha.marcar(&"viu_figura"); chiado(false); Voz.som("radio_estatica", radio, -16.0, 2.0); await seg(4.0)
-func _grita(f: Array) -> void: objetivo(""); await conversa(["e8", 0.5]); chiado(true); await seg(0.5); await conversa(["n5", 0.9, "e9", 1.0]); f[0] = 2
+func _grita(f: Array) -> void: objetivo(""); await conversa(["e8", 0.5]); chiado(true); await seg(0.5); await conversa(["n5", 0.9, "e9", 1.0]); mundo.farol.segura = false; f[0] = 2
 
 ## A figura precisa ser vista de verdade: na mira, com o facho em cima. Na passada seguinte, só resta a capa.
 func _ver_figura(dt: float) -> void:
@@ -115,6 +115,6 @@ func _ver_figura(dt: float) -> void:
 	var alvo := mundo.figura.global_position + Vector3(0, 0.7, 0); var cam := jg.camera; var d := (alvo - cam.global_position).normalized(); var na_mira := -cam.global_basis.z.dot(d) > 0.95; var luz := mundo.farol.ilumina(alvo)
 	# começa depois do corrimão: ele é vazado, dá para ver por cima e entre as barras
 	if na_mira: var r := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(cam.global_position + d * 1.7, alvo, 1)); na_mira = r.is_empty() or r.position.distance_to(alvo) < 3.0
-	jg.foco = 0.0 if not na_mira else 15.0 if luz or _olhou > 0.0 else 34.0 # aperta os olhos; com o facho em cima dela, não consegue mais desviar
+	jg.foco = 0.0 if not na_mira else 15.0 if luz else 32.0 # aperta os olhos; quando o facho sai, a vista abre
 	mundo.brilho_figura.light_energy = move_toward(mundo.brilho_figura.light_energy, 60.0 if luz else 0.0, dt * 90.0)
 	if na_mira and luz: _olhou += dt

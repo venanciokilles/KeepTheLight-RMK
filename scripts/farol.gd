@@ -17,6 +17,7 @@ var _sala := OmniLight3D.new()
 var _mat: ShaderMaterial
 var _vidros: MeshInstance3D
 var _som := AudioStreamPlayer3D.new()
+var segura := false ## o facho para em cima do alvo enquanto alguém fala dele
 var _parado := 0.0
 var _descansa := 0.0
 var _alvo := Vector3.ZERO
@@ -39,7 +40,7 @@ func montar(alvo: Vector3) -> void:
 		c.position.z = -0.9
 		eixo.add_child(c); _cones.append(c)
 	_sala.position = Vector3(0, ALTURA + 1.7, 0); _sala.omni_range = 9.0; _sala.light_color = Color(1.0, 0.74, 0.42); _sala.shadow_enabled = false; add_child(_sala)
-	_som.stream = load("res://sons/farol_motor.ogg"); _som.stream.loop = true; _som.position = Vector3(0, ALTURA + 1, 0); _som.max_distance = 28.0; _som.unit_size = 3.0; add_child(_som)
+	_som.stream = load("res://sons/farol_motor.ogg"); _som.stream.loop = true; _som.position = Vector3(0, ALTURA + 1, 0); _som.max_distance = 28.0; _som.unit_size = 3.0; _som.bus = "Mundo"; add_child(_som)
 	direcao = PI
 	_aplicar()
 
@@ -80,6 +81,7 @@ func _process(dt: float) -> void:
 		vel *= lerpf(1.0, 0.25, baixa)
 		if f < 0.02 and _descansa <= 0.0: _parado = PAUSA; _descansa = PAUSA + 4.0
 		if _parado > 0.0: _parado -= dt; vel = 0.0
+		if segura and f < 0.06: vel = 0.0
 		direcao = wrapf(direcao + vel * dt, -PI, PI)
 		_incl = lerpf(_incl, lerpf(-9.0, _baixo, baixa), 1.0 - exp(-dt * 1.6))
 	_aplicar()

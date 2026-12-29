@@ -25,7 +25,7 @@ func _fita_e_verdade(u: June) -> void:
 	var g := gravador(mundo.farol, Vector3(-0.42, 23.35, -2.22), 78.0, ["p4", "p5"], &"fita_final", Callable(), true); _trovoes()
 	await marco(&"fita_final"); objetivo(""); u.olhar = null; u.modo = June.PARADA; await seg(1.8)
 	Voz.musica("musica_despedida", -20.0, 6.0); u.olhar = func() -> Vector3: return jg.camera.global_position
-	await conversa(["j35", 1.4]); await _chega_perto(u); u.cara.dor = 0.25; await conversa(["j36", 1.8]); u.da_mao = true; jg.segurando_mao = 1.0; jg.limite_vel = 0.0
+	encara_solto(u.cabeca, 1.9); await conversa(["j35", 1.4]); await _chega_perto(u); u.cara.dor = 0.25; await conversa(["j36", 1.8]); u.da_mao = true; jg.segurando_mao = 1.0; jg.limite_vel = 0.0
 	await conversa(["e38", 1.2, "j37", 1.6, "j38", 2.0]); u.cara.dor = 0.1; u.cara.sorriso = 0.25; await conversa(["j39", 1.4, "e39", 1.0]); u.cara.sorriso = 0.0; u.cara.dor = 0.35; await conversa(["j40", 2.2]); if is_instance_valid(g): g.get_child(-1).queue_free()
 
 ## Lá em cima não se deixa a June sozinha: a escada só volta a servir quando a noite acabar.
@@ -53,7 +53,7 @@ func _trovoes() -> void:
 
 func _escolher(u: June) -> void:
 	var b := soltar(mundo.portas.farol.global_position, Criatura.PARADA); b.entrar_na_escada(mundo.farol, 5.4); b.subida = 0.0; b.presenca = 1.0; b.apagada = false; Voz.fontes["???"] = b; escolha = 0
-	Voz.som("torre", mundo.farol, 6.0, 40.0); clima.cair_raio(75.0); jg.tremer(2.6); Ilha.abalar_rede(1.0); objetivo("ELE ESTÁ SUBINDO"); Voz.musica("musica_perseguicao", -14.0, 1.5); u.cara = {"medo": 1.0, "dor": 0.2, "sorriso": 0.0}; if j.volta_em == "escolha": _trovoes()
+	Voz.som("torre", mundo.farol, 1.0, 40.0); clima.cair_raio(75.0); jg.tremer(2.6); Ilha.abalar_rede(1.0); objetivo("ELE ESTÁ SUBINDO"); Voz.musica("musica_perseguicao", -14.0, 1.5); u.cara = {"medo": 1.0, "dor": 0.2, "sorriso": 0.0}; if j.volta_em == "escolha": _trovoes()
 	await seg(1.0)
 	if j.volta_em != "escolha": await conversa(["j41", 0.4]); b.subida = 0.10; await Voz.falar("c5", b, 9.0); await conversa([0.6]); u.cara.medo = 0.35; u.cara.sorriso = 0.2; await conversa(["j42"])
 	j.volta_em = "escolha"; u.da_mao = false; jg.segurando_mao = 0.0; jg.limite_vel = INF; u.cara = {"medo": 0.6, "dor": 0.15, "sorriso": 0.0}; Voz.quieto = true
@@ -69,7 +69,7 @@ func _escolher(u: June) -> void:
 	while escolha == 0:
 		await quadro(); var dt := get_process_delta_time(); t += dt; tranco -= dt; Ilha.perigo = maxf(Ilha.perigo, 0.35 + 0.5 * smoothstep(8.0, 21.0, b._alto))
 		br.light_energy = 2.6 * smoothstep(7.0, 20.0, b._alto) * (0.75 + 0.25 * sin(Ilha.tempo * 2.3) * sin(Ilha.tempo * 3.7)); br.position.y = 20.4 + 1.6 * smoothstep(8.0, 21.0, b._alto)
-		if tranco < 0.0: tranco = randf_range(5.0, 9.0) * lerpf(1.0, 0.5, t / 62.0); Voz.som("torre", mundo.farol, 2.0, 30.0, randf_range(0.85, 1.1)); jg.tremer(1.3); Ilha.abalar_rede(0.7)
+		if tranco < 0.0: tranco = randf_range(5.0, 9.0) * lerpf(1.0, 0.5, t / 62.0); Voz.som("torre", mundo.farol, -3.0, 30.0, randf_range(0.85, 1.1)); jg.tremer(1.3); Ilha.abalar_rede(0.7)
 	for x: Interagivel in ts: x.queue_free()
 	for v: Interagivel in mundo.do_painel: v.collision_layer = 2
 	br.queue_free(); b.subida = 0.0; objetivo(""); Voz.musica("", -8.0, 1.2); Voz.fontes.erase("JUNE"); Voz.fontes["JUNE"] = u.corpo; j.volta_em = ""
@@ -144,14 +144,14 @@ func final_1() -> void:
 	if j.volta_em == "covas1": await _covas(); return
 	if j.volta_em != "queima1": await _lembrar()
 	u.da_mao = false; u.por_em(_na_torre(JUNTO_DA_LENTE), 1.2); u.cara = {"medo": 0.25, "dor": 0.0, "sorriso": 0.1}; u.luz_doi = false; u.olhar = (func() -> Vector3: return jg.camera.global_position); await tela.escurecer(0.0, 0.9)
-	Voz.som("alca_3", al, 2.0); Voz.som("cadeado", al, 0.0, 4.0, 0.7); create_tween().tween_property(al, "rotation_degrees:x", 62.0, 0.9).set_trans(Tween.TRANS_BACK); await seg(0.8); jg.tremer(1.4); var q: Variant = Voz.laco("queima", mundo.farol, -6.0, 30.0); create_tween().tween_property(mundo.farol, "queima", 1.0, 15.0 / Voz.ritmo).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD); Voz.musica("musica_despedida", -15.0, 4.0)
+	Voz.som("alca_3", al, 2.0); Voz.som("cadeado", al, 0.0, 4.0, 0.7); create_tween().tween_property(al, "rotation_degrees:x", 62.0, 0.9).set_trans(Tween.TRANS_BACK); await seg(0.8); jg.tremer(1.4); var q: Variant = Voz.som("queima", mundo.farol, -7.0, 30.0); create_tween().tween_property(mundo.farol, "queima", 1.0, 15.0 / Voz.ritmo).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD); Voz.musica("musica_despedida", -15.0, 4.0)
 	encara(u.cabeca, 2.0, 2.2); await conversa([1.6, "j43", 0.7]); u.cara.medo = 0.0; await conversa(["e42", 1.0]); create_tween().tween_property(tela, "branco", 0.45, 9.0 / Voz.ritmo); await conversa(["e28", 0.7]); u.cara.sorriso = 0.7; await conversa(["j17", 1.4]); create_tween().tween_property(tela, "branco", 1.0, 5.0 / Voz.ritmo).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD); await conversa(["j44", 1.6])
-	Voz.som("grito", bicho, 10.0, 60.0, 0.8); jg.tremer(3.0); await seg(2.4)
+	Voz.som("grito", bicho, 6.0, 60.0, 0.8); jg.tremer(3.0); await seg(2.4)
 	# e depois nada
 	Voz.some(q, 0.05); Voz.musica("", -8.0, 0.1); Voz.calar_mundo(1.0, 0.05); mundo.farol.queima = 0.0; mundo.apagar_tudo(); _ilha_vazia("noite", 0.0); jg.sem_luz = true; jg.agacha = 0.75; await seg(1.6); tela.preto = 1.0; tela.branco = 0.0
 	var cp := _capa_no_chao(_na_torre(JUNTO_DA_LENTE)); var lu := SpotLight3D.new(); mundo.farol.add_child(lu); _lixo.append(lu); lu.position = JUNTO_DA_LENTE + Vector3(-0.7, 2.6, -0.5); lu.look_at(cp.global_position); lu.spot_range = 5.0; lu.spot_angle = 30.0; lu.light_color = Color(0.52, 0.66, 0.90); lu.light_energy = 2.0; lu.shadow_enabled = true
-	await seg(2.2); jg.travado = true; await tela.escurecer(0.0, 4.0); await conversa([0.8, "e43", 1.2]); create_tween().tween_property(jg, "agacha", 0.0, 2.2).set_trans(Tween.TRANS_SINE); jg.travado = false; jg.limite_vel = 1.1
-	var t := toque(cp, Vector3(0, 0.15, 0), Vector3(0.9, 0.5, 0.9), "A capa dela", Callable(), 0.0); get_tree().create_timer(14.0, false).timeout.connect(func() -> void: if is_instance_valid(t) and not t.is_queued_for_deletion(): objetivo("Procure por ela")); await t.usado; t.queue_free(); objetivo(""); jg.travado = true; Voz.som("casaco_4", jg, -4.0); create_tween().tween_property(jg, "agacha", 1.0, 1.8).set_trans(Tween.TRANS_SINE); encara(func() -> Vector3: return cp.global_position + Vector3(0, 0.1, 0), 2.0, 2.0); await conversa([2.2, "e46", 2.4, "e44", 2.6]); await tela.escurecer(1.0, 3.0); cp.queue_free()
+	await seg(2.2); jg.travado = true; await tela.escurecer(0.0, 4.0); await conversa([0.8, "e43", 1.2]); var ergue := create_tween(); ergue.tween_property(jg, "agacha", 0.0, 2.2).set_trans(Tween.TRANS_SINE); jg.travado = false; jg.limite_vel = 1.1
+	var t := toque(cp, Vector3(0, 0.15, 0), Vector3(0.9, 0.5, 0.9), "A capa dela", Callable(), 0.0); get_tree().create_timer(14.0, false).timeout.connect(func() -> void: if is_instance_valid(t) and not t.is_queued_for_deletion(): objetivo("Procure por ela")); await t.usado; t.queue_free(); objetivo(""); jg.travado = true; Voz.som("casaco_4", jg, -4.0); ergue.kill(); create_tween().tween_property(jg, "agacha", 1.0, 1.8).set_trans(Tween.TRANS_SINE); encara(func() -> Vector3: return cp.global_position + Vector3(0, 0.1, 0), 2.0, 2.0); await conversa([2.2, "e46", 2.4, "e44", 2.6]); await tela.escurecer(1.0, 3.0); cp.queue_free()
 	await _covas()
 
 ## Amanhece: duas covas na grama. E, à noite, o farol aceso.
@@ -176,9 +176,10 @@ func _capa_no_chao(p: Vector3) -> Node3D:
 	n.rotation.y = 0.7; return n
 
 # ------------------------------------------------------------------ final 2: apagar a luz
+func _abaixa(a: Node) -> void: await seg(2.6); if is_instance_valid(a): create_tween().tween_property(a, "volume_db", -16.0, 1.2) # a queda da luz passa e deixa ele falar
 func final_2() -> void:
 	var u := june; var cv: Node3D = mundo._chave_luz; jg.travado = true; bicho_para(); await encara(func() -> Vector3: return cv.global_position, 0.7, 3.0); Voz.som("interruptor", cv, 3.0); create_tween().tween_property(cv, "rotation_degrees:x", 60.0, 0.12); await seg(0.15)
-	mundo.apagar_tudo(); jg.lanterna_ligada = false; Voz.som("apagao", mundo.farol, 2.0, 30.0); Voz.calar_mundo(0.8, 2.5); Ilha.tempestade_alvo = 0.35; u.cara = {"medo": 0.0, "dor": 0.0, "sorriso": 0.45}; bicho.apagada = true; bicho.visible = false; bicho.modo = Criatura.PARADA; Ilha.perigo = 0.0
+	mundo.apagar_tudo(); jg.lanterna_ligada = false; _abaixa(Voz.som("apagao", mundo.farol, -1.0, 30.0)); Voz.calar_mundo(0.8, 2.5); Ilha.tempestade_alvo = 0.35; u.cara = {"medo": 0.0, "dor": 0.0, "sorriso": 0.45}; bicho.apagada = true; bicho.visible = false; bicho.modo = Criatura.PARADA; Ilha.perigo = 0.0
 	encara(u.cabeca, 1.6, 2.2); await seg(1.8); u.da_mao = true; jg.segurando_mao = 1.0; u.modo = June.VAI; u.rapidez = 0.9; var f := u.global_position - jg.global_position; f.y = 0.0; u.destino = jg.global_position + f.normalized() * 0.75; create_tween().tween_property(jg, "agacha", 0.55, 1.6); await conversa([1.2, "e16", 1.0, "j4", 1.6]); await tela.escurecer(1.0, 3.2); jg.segurando_mao = 0.0
 	# os dois, longe, num barco pequeno
 	_ilha_vazia("noite", 0.03); jg.agacha = 0.0; Voz.calar_mundo(0.0, 2.0); var bar := BarcoCena.new(); add_child(bar); bar.montar(mundo, Vector3(70, 0, 330), 0.6, "ellis", false); bar.ritmo = 0.0; bar.set_process(false); bar.rumo = Vector3(0.35, 0, 1).normalized(); bar.vel = 0.5
@@ -200,7 +201,7 @@ func _no_barco(bar: BarcoCena, fi: Corpo) -> void:
 	while is_instance_valid(bar) and is_instance_valid(fi):
 		var dt := get_process_delta_time(); var t := Ilha.tempo; bar._mexer_remos_parados(dt); sono = move_toward(sono, 1.0, dt / 14.0); var r := sin(t * 1.25)
 		el.gira("quadril", Vector3(4, 0, 0)); el.gira("coluna", Vector3(9 + r * 0.8, 0, -4)); el.gira("peito", Vector3(8 + r, 8, -5)); el.gira("pescoco", Vector3(10, 18, -8)); el.gira("cabeca", Vector3(10 + sin(t * 0.4) * 2.0, 16, -9)); el.aplicar(); fi.gira("quadril", Vector3(5, 0, 2)); fi.gira("coluna", Vector3(6, 0, 4)); fi.gira("peito", Vector3(4 + r * 1.2, 2, 5 + 2.0 * sono)); fi.gira("pescoco", Vector3(lerpf(0.0, 6.0, sono), 4, 7)); fi.gira("cabeca", Vector3(lerpf(-2.0, 6.0, sono), 8, 11)); fi.aplicar()
-		for l: String in ["E", "D"]: var s := 1.0 if l == "E" else -1.0; el.alcanca("coxa." + l, "canela." + l, "pe." + l, el.rest("quadril") + Vector3(s * 0.15, -0.39, 0.50), Vector3(s * 0.25, 1, 0.5)); fi.alcanca("coxa." + l, "canela." + l, "pe." + l, fi.rest("quadril") + Vector3(s * 0.08, -0.36, 0.33), Vector3(s * 0.15, 1, 0.5))
+		for l: String in ["E", "D"]: var s := 1.0 if l == "E" else -1.0; el.alcanca("coxa." + l, "canela." + l, "pe." + l, el.rest("quadril") + Vector3(s * 0.15, -0.39, 0.50), Vector3(s * 0.25, 1, 0.5)); fi.alcanca("coxa." + l, "canela." + l, "pe." + l, fi.rest("quadril") + Vector3(s * 0.08, -0.25, 0.36), Vector3(s * 0.15, 1, 0.5))
 		el.aplicar(); fi.aplicar(); for l: String in ["E", "D"]: el.firma("pe." + l, Quaternion(Vector3.RIGHT, -0.15)); fi.firma("pe." + l, Quaternion(Vector3.RIGHT, 0.35))
 		# o braço dele em volta dela, a outra mão por cima da mão dela
 		var inv := el.global_transform.affine_inverse(); var costas := inv * fi.ponto("peito", Vector3(-0.10, 0.02, 0.10)); var colo := inv * fi.ponto("quadril", Vector3(0.02, 0.12, 0.20)); var li := fi.global_transform.affine_inverse(); var perto := "E" if (inv * fi.global_position).x > 0.0 else "D"; var outra := "D" if perto == "E" else "E"; var sp := 1.0 if perto == "E" else -1.0; var fora := "E" if el.global_position.distance_squared_to(fi.onde("braco.E")) > el.global_position.distance_squared_to(fi.onde("braco.D")) else "D"
@@ -224,18 +225,19 @@ func final_3() -> void:
 	await _cais_e_pedras()
 
 func _solta_ela() -> void:
-	var u := june; jg.travado = true; bicho_para(); var b := bicho; b.subida = 0.0; await encara(func() -> Vector3: return _na_torre(BEIRA + Vector3(0.05, 0.1, -0.35)), 0.9, 3.0); create_tween().tween_property(jg, "agacha", 0.8, 0.9); await seg(0.9); jg.sem_luz = true; jg.mao_nua = true
-	var la := por("lampiao_solto", mundo.farol, BEIRA + Vector3(0.05, 0.4, -0.35), Vector3(0, 40, 0), true); Voz.som("lata", la, -6.0, 3.0, 0.7); var fo: OmniLight3D = mundo._lampiao(la, Vector3(0, 0.15, 0), 1.3, 6.5, true, false, ""); fo.shadow_enabled = true; Voz.musica("", -8.0, 1.5); Voz.calar_mundo(0.55, 2.5); Ilha.tempestade_alvo = 0.55; escolha = 3
+	var u := june; jg.travado = true; bicho_para(); var b := bicho; b.subida = 0.0; await encara(func() -> Vector3: return _na_torre(BEIRA + Vector3(-0.38, 0.1, -0.72)), 0.9, 3.0); create_tween().tween_property(jg, "agacha", 0.8, 0.9); await seg(0.9); jg.sem_luz = true; jg.mao_nua = true
+	var la := por("lampiao_solto", mundo.farol, BEIRA + Vector3(-0.38, 0.4, -0.72), Vector3(0, 40, 0), true); Voz.som("lata", la, -6.0, 3.0, 0.7); var fo: OmniLight3D = mundo._lampiao(la, Vector3(0, 0.15, 0), 1.3, 6.5, true, false, ""); fo.shadow_enabled = true; Voz.musica("", -8.0, 1.5); Voz.calar_mundo(0.55, 2.5); Ilha.tempestade_alvo = 0.55; escolha = 3
 	await seg(0.8); create_tween().tween_property(jg, "agacha", 0.35, 1.4); u.luz_doi = false; u.cara = {"medo": 0.2, "dor": 0.15, "sorriso": 0.0}; u.olhar = (func() -> Vector3: return jg.camera.global_position); u.modo = June.VAI; u.rapidez = 0.8; u.destino = jg.global_position + (_na_torre(Vector3(0.3, 22.42, -1.75)) - jg.global_position).limit_length(1.35); encara(u.cabeca, 3.0, 2.0); await conversa([2.4, "e52", 1.6]); u.cara.medo = 0.0; u.cara.sorriso = 0.2; await conversa(["j52", 1.8])
 	# ela aparece no alto da escada e não ataca
 	b.furia = 0.0; b.presenca = 0.5; create_tween().tween_property(jg, "global_position", _na_torre(Vector3(1.15, 22.45, -1.30)), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT); b._alto = 18.6; b.subida = 1.05; b.mansa = true; Voz.fontes["???"] = b; encara(func() -> Vector3: return b.corpo.onde("cabeca"), 6.5, 1.6); u.olhar = func() -> Vector3: return b.corpo.onde("cabeca")
 	while b._alto < 22.25: await quadro()
-	b.modo = Criatura.GUIADA; b.subida = -1.0; b.ereto_alvo = 0.70; b.destino = _na_torre(Vector3(1.55, 22.42, 0.9)); b.rapidez = 0.5; Ilha.perigo = 0.0; b.presenca = 0.0; await conversa([1.0, "e53", 1.8]); await Voz.falar("c51", b, 4.0); await seg(1.6); await conversa(["e54", 1.2])
+	b.modo = Criatura.GUIADA; b.subida = -1.0; b.ereto_alvo = 0.70; b.destino = _na_torre(Vector3(1.50, 22.42, 0.62)); b.rapidez = 0.34; Ilha.perigo = 0.0; b.presenca = 0.0; await conversa([1.0, "e53", 1.8]); await Voz.falar("c51", b, 4.0); await seg(1.6); await conversa(["e54", 1.2])
 	# de joelhos, a mão dela na dele
 	u.modo = June.VAI; u.rapidez = 0.8; var f := u.global_position - jg.global_position; f.y = 0.0; u.destino = jg.global_position + f.normalized() * 0.82; u.olhar = (func() -> Vector3: return jg.camera.global_position); create_tween().tween_property(jg, "agacha", 1.0, 1.8).set_trans(Tween.TRANS_SINE); encara(u.cabeca, 6.0, 2.0); await seg(1.7); u.modo = June.PARADA; u.da_mao = true; jg.segurando_mao = 1.0; await seg(1.0)
 	Voz.musica("musica_caixinha", -22.0, 5.0); await conversa(["j53", 1.4, "e55", 1.8])
 	await _ultimo_abraco(u, fo)
-	await seg(4.2); b.destino = jg.mao_fixa + (b.global_position - jg.mao_fixa).normalized() * 0.72; b.destino.y = b.global_position.y; b.ereto_alvo = 0.35; b.rapidez = 0.45; await seg(1.6); b.mao_em = jg.mao_fixa + Vector3(0, 0.05, 0); await seg(5.0); await tela.escurecer(1.0, 4.0); jg.mao_fixa = Vector3.INF; jg.segurando_mao = 0.0; b.mao_em = null; await seg(1.4)
+	await seg(4.2); b.destino = jg.mao_fixa + (b.global_position - jg.mao_fixa).normalized() * 0.94; b.destino.y = b.global_position.y; b.ereto_alvo = 0.55; b.rapidez = 0.45; await seg(1.6); var vem := b.global_position - jg.mao_fixa; vem.y = 0.0; b.mao_em = jg.mao_fixa + vem.normalized() * 0.09 + Vector3(0, 0.110, 0); # pousa por cima da luva
+	await seg(5.0); await tela.escurecer(1.0, 4.0); jg.mao_fixa = Vector3.INF; jg.segurando_mao = 0.0; b.mao_em = null; await seg(1.4)
 	la.queue_free()
 	u.visible = false
 	for n in _aderecos_abraco: n.queue_free()
@@ -293,6 +295,7 @@ func _ultimo_abraco(u: June, luz: OmniLight3D) -> void:
 	await conversa(["j17", 1.2])
 	Voz.musica("", -8.0, 0.8)
 	Voz.calar_mundo(1.0, 0.75)
+	get_tree().create_timer(3.2, false).timeout.connect(func() -> void: Voz.calar_mundo(0.86, 6.0)) # o silêncio pesa um instante; depois volta um fio de vento, senão parece defeito
 	# O tecido perde o volume devagar, preso entre os dois antebraços.
 	# Baixa o olhar até os braços antes que a silhueta perca a opacidade.
 	var olhar_colo := create_tween().set_trans(Tween.TRANS_SINE)
@@ -348,7 +351,7 @@ var _aderecos_abraco: Array[Node3D] = []
 func _cais_e_pedras() -> void:
 	_ilha_vazia("amanhecer", 0.10); mundo.apagar_tudo(); if mundo.barco: mundo.barco.visible = false
 	Voz.calar_mundo(0.0, 3.0); var bar := BarcoCena.new(); add_child(bar); bar.montar(mundo, Vector3(6.4, 0, 138.5), -PI / 2, "harlan", false); bar.ritmo = 0.0; Voz.fontes["HARLAN"] = bar.quem; var pd := por("pedra_chata", self, _chao(-6.5, 119.5) - Vector3(0, 0.10, 0), Vector3(0, 30, 0)); await get_tree().physics_frame; await get_tree().physics_frame; var tp := _chao(pd.global_position.x, pd.global_position.z); var cd := por("capa_dobrada", self, tp + Vector3(-0.12, 0, 0), Vector3(0, 12, 0)); cd.scale = Vector3(1.15, 0.8, 1.15); _de_la(cd); por("capa_dobrada", self, tp + Vector3(-0.12, 0.055, 0), Vector3(0, 24, 0)); _apagado(por("lampiao_solto", self, tp + Vector3(0.24, 0, 0.05), Vector3(0, -30, 0)))
-	bar.olhar = (func() -> Vector3: return Vector3(-6, 3, 119)); var c := _vista(tp + Vector3(-1.1, 0.75, -1.9), tp + Vector3(0.35, 0.08, 0.6), 42.0); var ma: Variant = Voz.laco("manha", null, -10.0); await seg(1.0); await tela.escurecer(0.0, 3.0); await seg(2.6); await tela.escurecer(1.0, 0.5); var v2 := bar.casco.global_position; _vista(v2 + Vector3(-3.3, 1.5, -2.6), v2 + Vector3(0, 0.75, 0), 40.0); tela.escurecer(0.0, 0.7); await _fala_de(bar, "h52"); await seg(1.4); chiado(true); await conversa(["e57", 0.6]); chiado(false)
+	bar.olhar = (func() -> Vector3: return Vector3(-6, 3, 119)); var c := _vista(tp + Vector3(-1.1, 0.75, -1.9), tp + Vector3(0.35, 0.08, 0.6), 42.0); var ma: Variant = Voz.laco("manha", null, -10.0); await seg(1.0); await tela.escurecer(0.0, 3.0); await seg(2.6); await tela.escurecer(1.0, 0.5); var v2 := bar.casco.global_position; _vista(v2 + Vector3(-3.3, 1.5, -2.6), v2 + Vector3(0, 0.75, 0), 40.0); tela.escurecer(0.0, 0.7); await _fala_de(bar, "h52"); await seg(1.4); chiado(true, -12.0, get_viewport().get_camera_3d()); await conversa(["e57", 0.6]); chiado(false, -12.0, get_viewport().get_camera_3d())
 	bar.olhar = (func() -> Vector3: return Vector3(84, 22, -16)); await seg(3.2); bar.olhar = (func() -> Vector3: return bar.casco.to_global(Vector3(-0.6, 0.1, 0.25))); await seg(2.6); bar.rumo = Vector3(0.02, 0, 1).normalized(); bar.vel = 1.4; create_tween().tween_property(bar, "ritmo", 1.0, 1.0); await seg(5.0); await tela.escurecer(1.0, 2.6); Voz.some(ma, 1.5); bar.desmontar()
 	# noite, maré baixa: uma luzinha e duas sombras
 	_ilha_vazia("noite", 0.0); mundo.apagar_tudo(); mundo.farol.forca = 0.0; mundo.boias(false); var pr := _chao(-108.0, 22.0); await _duas_sombras(pr); await seg(1.0); await tela.escurecer(0.0, 4.0); await seg(2.0); await Voz.falar("e58", _homem); await seg(3.0); await tela.escurecer(1.0, 4.0); await tela.frase("Dessa vez, ele não soltou.", 4.6)

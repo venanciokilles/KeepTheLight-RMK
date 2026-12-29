@@ -87,6 +87,7 @@ func claro(p: Vector3) -> float:
 ## Dentro da torre ela sobe pelos degraus: anda na curva da escada, a uma volta de distância de quem foge.
 var mansa := false ## desta vez ela não ataca
 var larga_com_luz := false ## a caçada acaba no instante em que o gerador pega
+var _calma := 0.0 ## mansa: o corpo se ergue um pouco e mostra o rosto
 var _mp := 0.0
 var subida := -1.0 ## metros por segundo; negativo = no passo de quem foge
 var mao_em: Variant = null ## ponto do mundo que a mão esquerda segura
@@ -103,6 +104,7 @@ func surgir(p: Vector3, m: int) -> void:
 # ------------------------------------------------------------------ o que ela quer
 func _physics_process(dt: float) -> void:
 	if modo == ESCADA and visible: _sobe(dt); return
+	if not visible and is_instance_valid(_patas): (_patas as AudioStreamPlayer3D).volume_db = -80.0 # sumiu: não corre mais
 	if not visible: Ilha.perigo = move_toward(Ilha.perigo, 0.0, dt * 0.5); return
 	_t += dt; luz_nela = lerpf(luz_nela, _luz(), 1.0 - exp(-dt * 7.0)); var alvo := jg.global_position; var quer := Vector3.ZERO; var v := 0.0; var D := dist()
 	_brava = move_toward(_brava, maxf(furia, luz_nela if modo in [CACA, RONDA] else 0.0), dt * 3.4)
@@ -138,7 +140,7 @@ func _physics_process(dt: float) -> void:
 	_y = lerpf(_y, h, 1.0 - exp(-dt * 11.0)); global_position.y = _y - afunda; ereto = lerpf(ereto, ereto_alvo, 1.0 - exp(-dt * 2.8))
 	Ilha.perigo = move_toward(Ilha.perigo, presenca * smoothstep(27.0, 3.5, D), dt * 1.3)
 	if is_instance_valid(_patas): (_patas as AudioStreamPlayer3D).volume_db = linear_to_db(clampf(vl / 4.0, 0.0001, 1.0)) + 1.0; (_patas as AudioStreamPlayer3D).pitch_scale = clampf(0.62 + vl * 0.10, 0.6, 1.25)
-	_voz -= dt * (1.0 + D * -0.02 + _brava); if _voz < 0.0 and D < 34.0: _voz = randf_range(5.0, 10.0); Voz.som("garganta", self, 0.0, 7.0, randf_range(0.82, 1.08))
+	_voz -= dt * (1.0 + D * -0.02 + _brava); if _voz < 0.0 and D < 34.0: _voz = randf_range(5.0, 10.0); _rosna(0.0, 7.0)
 	_andar(dt, vl)
 
 ## Ficou presa atrás de uma pedra, longe da vista: volta por outro lado, sempre fora do quadro.
@@ -155,12 +157,17 @@ func _reaparece(dt: float, D: float) -> void:
 		if not get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty(): _lado = -_lado; continue
 		_presa = 0.0; global_position = Vector3(p.x, h, p.z); _y = INF; vel = Vector3.ZERO; return
 
+## Um rosnado por vez, e nenhum quando ela está mansa.
+var _gar: Node
+func _rosna(db: float, uni: float) -> void:
+	if not mansa and not is_instance_valid(_gar): _gar = Voz.som("garganta", self, db, uni, randf_range(0.8, 1.08))
+
 func _sobe(dt: float) -> void:
 	_t += dt; var dele := jg.global_position.y - _torre.global_position.y; var falta := dele - _alto; _alto += dt * subida if subida >= 0.0 else dt * (clampf(falta - 3.6, 0.15, 2.4) if falta > 3.2 else 0.26) * degraus; _alto = minf(_alto, 22.3)
 	var p := _na_escada(maxf(_alto, 0.0)); var q := _na_escada(maxf(_alto, 0.0) + 0.25); vel = (p - global_position) / maxf(dt, 0.001) if _y != INF else Vector3.ZERO; vel.y = 0.0; vel = vel.limit_length(5.0); global_position = p; if _y == INF: _y = p.y; _plantar()
 	_y = p.y; var f := q - p; _giro = lerp_angle(_giro, atan2(f.x, f.z), 1.0 - exp(-dt * 8.0)); rotation.y = _giro; ereto = lerpf(ereto, 0.12, 1.0 - exp(-dt * 3.0)); Ilha.perigo = move_toward(Ilha.perigo, presenca * smoothstep(8.0, 1.5, falta), dt)
-	if is_instance_valid(_patas): (_patas as AudioStreamPlayer3D).volume_db = 3.0
-	_voz -= dt * 1.6; if _voz < 0.0: _voz = randf_range(4.0, 8.0); Voz.som("garganta", self, 2.0, 8.0, randf_range(0.8, 1.0))
+	if is_instance_valid(_patas): (_patas as AudioStreamPlayer3D).volume_db = move_toward((_patas as AudioStreamPlayer3D).volume_db, linear_to_db(clampf(vel.length() / 2.2, 0.0001, 1.0)) + 2.0, dt * 60.0)
+	_voz -= dt * 1.6; if _voz < 0.0: _voz = randf_range(4.0, 8.0); _rosna(1.0, 8.0)
 	if falta < 0.9 and not _feito and not mansa: _feito = true; pegou.emit()
 	_andar(dt, vel.length())
 
@@ -200,7 +207,8 @@ func _andar(dt: float, v: float) -> void:
 func _posar(dt: float, v: float, corre: float) -> void:
 	var c := corpo; var e := ereto; var w := _fase * TAU; var resp := sin(_t * 1.7); var frente := global_basis.z; var hf := _chao(global_position + frente * 0.9); var ladeira := clampf(atan2(hf - _y, 0.9), -0.7, 0.7)
 	var H := lerpf(lerpf(0.56, 0.68, corre), 0.90, e) + sin(w * 2.0) * 0.035 * (0.3 + corre) * minf(v, 1.0); c.raiz = Vector3(sin(w) * 0.03, H - c.rest("quadril").y, lerpf(-0.12, 0.0, e))
-	c.gira("quadril", Vector3(lerpf(66.0 - rad_to_deg(ladeira), 20.0, e) + sin(w * 2.0 + 0.6) * 5.0 * corre, sin(w) * 5.0, sin(w) * 4.0)); c.gira("coluna", Vector3(lerpf(12.0, 26.0, e) + resp * 1.4 - 8.0 * _brava, -sin(w) * 6.0, 0)); c.gira("peito", Vector3(lerpf(4.0, 22.0, e) + resp * 1.8, -sin(w) * 5.0, 0)); c.aplicar()
+	_calma = move_toward(_calma, 1.0 if mansa else 0.0, dt * 0.6)
+	c.gira("quadril", Vector3(lerpf(66.0 - rad_to_deg(ladeira), 20.0, e) - 14.0 * smoothstep(0.0, 1.0, _calma) + sin(w * 2.0 + 0.6) * 5.0 * corre, sin(w) * 5.0, sin(w) * 4.0)); c.gira("coluna", Vector3(lerpf(12.0, 26.0, e) + resp * 1.4 - 8.0 * _brava, -sin(w) * 6.0, 0)); c.gira("peito", Vector3(lerpf(4.0, 22.0, e) + resp * 1.8, -sin(w) * 5.0, 0)); c.aplicar()
 	var inv := global_transform.affine_inverse()
 	for i in 4:
 		var o: Array = PATAS[i]; var s := 1.0 if (o[0] as String).ends_with("E") else -1.0; var p := inv * _pos_pata[i]
@@ -208,12 +216,12 @@ func _posar(dt: float, v: float, corre: float) -> void:
 			var ombro: Vector3 = inv * c.onde(o[0]); var pend := Vector3(ombro.x + s * 0.16, ombro.y - 0.86 + sin(_t * 0.9 + i) * 0.02, ombro.z + 0.20 + sin(_t * 0.7 + i * 2.0) * 0.03); p = (p + Vector3(0, 0.085, -0.03)).lerp(pend, smoothstep(0.35, 0.85, e)); c.alcanca(o[0], o[1], o[2], p, Vector3(s * lerpf(0.95, 0.6, e), lerpf(0.55, 0.1, e), lerpf(-0.5, -1.0, e)))
 		else: c.alcanca(o[0], o[1], o[2], p + Vector3(0, 0.115, 0.02), Vector3(s * lerpf(0.75, 0.25, e), lerpf(0.55, 0.1, e), 1.0))
 	c.aplicar()
-	if mao_em != null: _mp = move_toward(_mp, 1.0, 0.012); var me: Vector3 = inv * (mao_em as Vector3); c.alcanca("braco.E", "antebraco.E", "mao.E", (inv * c.onde("mao.E")).lerp(me, smoothstep(0.0, 1.0, _mp)), Vector3(0.9, 0.1, -0.6)); c.aplicar()
+	if mao_em != null: _mp = move_toward(_mp, 1.0, 0.012); var me: Vector3 = inv * (mao_em as Vector3); c.alcanca("braco.E", "antebraco.E", "mao.E", (inv * c.onde("mao.E")).lerp(me, smoothstep(0.0, 1.0, _mp)) + Vector3(0, 0.26 * sin(PI * smoothstep(0.0, 1.0, _mp)), 0), Vector3(0.55, 1.0, -0.25)); c.aplicar() # cotovelo alto: a mão desce por cima
 	for i in 4:
 		var l := (PATAS[i][2] as String).right(1); var s := 1.0 if l == "E" else -1.0; var solta := 0.55 if _no_ar[i] else 0.0
 		if i % 2 == 0: c.mao_para(l, Vector3(s * 0.28, lerpf(-0.10 - solta, -1.0, smoothstep(0.35, 0.85, e)), lerpf(1.0, 0.15, e)), Vector3(0, -1, 0.1).lerp(Vector3(-s, 0, -0.3), smoothstep(0.35, 0.85, e))); c.dedos(l, lerpf(0.10, 0.34, maxf(solta, e)), 0.05)
 		else: c.firma("pe." + l, Quaternion.from_euler(Vector3(-ladeira * (1.0 - e) + solta * 0.8, s * 0.22, 0)))
-	if mao_em != null: var de: Vector3 = (inv * (mao_em as Vector3) - inv * c.onde("antebraco.E")).normalized(); c.mao_para("E", de, Vector3(0.2, -1, 0)); c.dedos("E", 0.62 * _mp, 0.4)
+	if mao_em != null: var de: Vector3 = (inv * (mao_em as Vector3) - inv * c.onde("antebraco.E")).normalized(); de.y *= 0.35; c.mao_para("E", de.normalized(), Vector3(0.1, -1, 0)); c.dedos("E", 0.46 * _mp, 0.34)
 	var tomba := sin(_t * 0.43) * 0.14 + _brava * 0.25 * sin(_t * 11.0) * 0.3; c.olha(olhar_para if olhar_para != null else jg.camera.global_position, 1.0, 75.0)
 	c.q["pescoco"] = Quaternion.from_euler(Vector3(deg_to_rad(lerpf(-34.0, -26.0, e)), 0, tomba * 0.5)) * (c.q["pescoco"] as Quaternion); c.q["cabeca"] = Quaternion.from_euler(Vector3(deg_to_rad(lerpf(-26.0, -16.0, e)), 0, tomba)) * (c.q["cabeca"] as Quaternion)
 	c.gira("haste1", Vector3(lerpf(22.0, 0.0, e) + sin(_t * 1.3) * 5.0 + sin(w * 2.0) * 6.0 * corre, sin(_t * 0.9) * 7.0, 0)); c.gira("haste2", Vector3(sin(_t * 1.3 - 0.8) * 8.0, sin(_t * 0.9 - 0.7) * 9.0, 0)); c.gira("isca", Vector3(sin(_t * 1.9) * 12.0 - 30.0, 0, sin(_t * 1.5) * 10.0))

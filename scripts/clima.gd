@@ -8,7 +8,7 @@ var ambiente := Environment.new()
 var ceu: ShaderMaterial
 var jogador: Node3D
 var dentro := 0.0 ## 0 ao relento, 1 debaixo de teto
-var _eco := AudioEffectReverb.new()
+var _eco: AudioEffectReverb; var _eco_voz: AudioEffectReverb
 var tipo_teto := ""
 
 var _lua := DirectionalLight3D.new()
@@ -26,7 +26,7 @@ var _t := 0.0
 var _abrigos: Array[Dictionary] = []
 var _ave := 12.0
 var _mat_neb: ShaderMaterial
-var _corta := AudioEffectLowPassFilter.new()
+var _corta: AudioEffectLowPassFilter
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -96,12 +96,10 @@ func _precipitacao() -> void:
 	var qn := QuadMesh.new(); qn.size = Vector2(7, 7); qn.material = _mat_gota({"alfa": 0.055, "suave": 2.2, "nevoa": true}); _nevoa.draw_pass_1 = qn; add_child(_nevoa)
 
 func _audio() -> void:
-	if AudioServer.get_bus_index("Fora") < 0:
-		AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, "Fora"); AudioServer.add_bus_effect(AudioServer.bus_count - 1, _corta)
-	if AudioServer.get_bus_index("Corpo") < 0: # passos, roupa e lampião: secos ao relento, com o eco do lugar lá dentro
-		AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, "Corpo"); AudioServer.add_bus_effect(AudioServer.bus_count - 1, _eco)
+	# os canais estão em default_bus_layout.tres: Fora (tempo e mar), Corpo (passos, roupa, lampião), Voz (o Ellis), Mundo (máquinas, telhado e ela) e Golpe (sustos)
+	_corta = AudioServer.get_bus_effect(AudioServer.get_bus_index("Fora"), 0); _eco = AudioServer.get_bus_effect(AudioServer.get_bus_index("Corpo"), 0); _eco_voz = AudioServer.get_bus_effect(AudioServer.get_bus_index("Voz"), 0)
 	_corta.cutoff_hz = 20000.0
-	for s: Array in [["mar_aberto", "Fora"], ["vento", "Fora"], ["vento_assobio", "Fora"], ["nevasca", "Fora"], ["chuva_leve", "Fora"], ["chuva_forte", "Fora"], ["chuva_telhado", "Master"]]:
+	for s: Array in [["mar_aberto", "Fora"], ["vento", "Fora"], ["vento_assobio", "Fora"], ["nevasca", "Fora"], ["chuva_leve", "Fora"], ["chuva_forte", "Fora"], ["chuva_telhado", "Mundo"]]:
 		var a := AudioStreamPlayer.new(); a.stream = load("res://sons/%s.ogg" % s[0]); a.stream.loop = true; a.bus = s[1]; a.volume_db = -60; add_child(a); a.play(randf() * 6.0); _sons[s[0]] = a
 
 ## Registra um interior: caixa local; serve para abafar o som, secar o ar e tirar a neblina.
@@ -160,7 +158,7 @@ func _process(dt: float) -> void:
 	_vol("nevasca", smoothstep(0.25, 0.95, s) * (0.65 + 0.35 * raj_n) * 0.9, dt)
 	_vol("chuva_leve", lerpf(0.06, 0.26, smoothstep(0.0, 0.4, s)), dt); _vol("chuva_forte", smoothstep(0.45, 0.95, s) * 0.22, dt); _vol("chuva_telhado", dentro * lerpf(0.05, 0.32, s) * (0.4 if tipo_teto == "farol" else 1.0), dt)
 	_corta.cutoff_hz = lerpf(20000.0, 1100.0, dentro)
-	var torre := tipo_teto == "farol"; _eco.wet = dentro * (0.30 if torre else 0.11); _eco.room_size = 0.82 if torre else 0.28; _eco.damping = 0.35 if torre else 0.75; _eco.predelay_msec = 28.0 if torre else 9.0
+	var torre := tipo_teto == "farol"; for e: AudioEffectReverb in [_eco, _eco_voz]: e.wet = dentro * (0.30 if torre else 0.11); e.room_size = 0.82 if torre else 0.28; e.damping = 0.35 if torre else 0.75; e.predelay_msec = 28.0 if torre else 9.0
 	_ave -= dt
 	if _ave < 0.0: _ave = _rng.randf_range(16, 48); if s < 0.7: _solto("ave_lamento", p + Vector3(_rng.randf_range(-60, 60), _rng.randf_range(12, 30), _rng.randf_range(-60, 60)), 26.0, _rng.randf_range(0.82, 1.12))
 	_raios(dt, s, p)

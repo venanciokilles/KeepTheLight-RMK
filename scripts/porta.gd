@@ -20,7 +20,7 @@ static func criar(pai: Node3D, modelo: String, pos: Vector3, larg: float, alt: f
 	for f in m.find_children("*", "StaticBody3D"): f.set_meta("piso", "madeira")
 	pai.add_child(p)
 	p.position = pos; p.macaneta = Vector3(larg - 0.09, alt * 0.47, 0.075)
-	p._som.stream = load("res://sons/porta.ogg"); p._som.max_distance = 30.0; p._som.position = Vector3(larg / 2, alt / 2, 0)
+	p._som.stream = load("res://sons/porta.ogg"); p._som.max_distance = 30.0; p._som.bus = "Corpo"; p._som.position = Vector3(larg / 2, alt / 2, 0)
 	p.add_child(p._som)
 	p._toque = Interagivel.criar(p, Vector3(larg / 2, alt / 2, 0), Vector3(larg, alt, 0.16), "Abrir", p._pedir); p._toque.alcance = 1.75
 	return p
@@ -33,7 +33,7 @@ func _pedir() -> void:
 func _usar(tempo := 1.1) -> void:
 	if trancada:
 		Ilha.aviso.emit(aviso_trancada)
-		_toque.texto = "Trancada"; _mexer([2.0, -1.0, 1.5, 0.0], 0.07)
+		_toque.texto = "Trancada"; Voz.som("porta_trancada", self, -4.0, 3.0, randf_range(0.94, 1.06)); _mexer([2.0, -1.0, 1.5, 0.0], 0.07)
 		return
 	aberta = not aberta; _toque.texto = "Fechar" if aberta else "Abrir"
 	_som.pitch_scale = randf_range(0.9, 1.05)

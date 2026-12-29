@@ -214,7 +214,7 @@ func _galpao() -> void:
 	var ge: Node3D = load("res://modelos/gerador.glb").instantiate(); t.add_child(ge); ge.position = Vector3(1.15, 0.099, 0.35); ge.rotation_degrees.y = -90
 	for b in ge.find_children("*", "StaticBody3D"): b.set_meta("piso", "pedra")
 	_emergencia = OmniLight3D.new(); t.add_child(_emergencia); _emergencia.position = Vector3(0, 2.42, -1.65); _emergencia.light_color = Color(1.0, 0.10, 0.04); _emergencia.omni_range = 8.0; _emergencia.light_energy = 1.6; _emergencia.shadow_enabled = true; _emergencia.light_volumetric_fog_energy = 2.5
-	_gerador_som.stream = load("res://sons/gerador.ogg"); _gerador_som.stream.loop = true; _gerador_som.unit_size = 5; _gerador_som.max_distance = 60; ge.add_child(_gerador_som)
+	_gerador_som.stream = load("res://sons/gerador.ogg"); _gerador_som.stream.loop = true; _gerador_som.unit_size = 5; _gerador_som.max_distance = 60; _gerador_som.bus = "Mundo"; _gerador_som.volume_db = MOTOR; ge.add_child(_gerador_som)
 	var ig := Interagivel.criar(ge, Vector3(0, 0.5, 0), Vector3(1.8, 1.0, 0.9), "Abastecer e dar partida", _ligar_gerador, 2.6, func() -> bool: return Ilha.liberado(&"gerador") and not Ilha.energia); ig.recusa = func() -> String: return "" if Ilha.liberado(&"gerador") or Ilha.energia else "O tanque está seco."
 	Ilha.marco_atingido.connect(func(m: StringName) -> void: if m == &"capa_na_mao": ig.texto = "Religar o gerador"; ig.segurar = 1.8)
 	clima.abrigo(t, Vector3(5.2, 2.6, 4.2), Vector3(0, 1.4, 0), "galpao", Color(0.34, 0.20, 0.17), 0.07)
@@ -296,8 +296,9 @@ func _pousar() -> void: # encosta o galão no tampo da bancada
 	if r: galao.global_position = r.position
 
 # ------------------------------------------------------------------ luz da ilha
+const MOTOR := -7.0
 func _ligar_gerador() -> void:
-	Voz.som("gerador_partida", _emergencia, -2.0, 6.0); Ilha.energia = true; _gerador_som.play(); Ilha.marcar(&"gerador_ligado"); gerador_ligou.emit(); acender_postes(true)
+	Voz.som("gerador_partida", _emergencia, -5.0, 6.0); Ilha.energia = true; _gerador_som.volume_db = -45.0; _gerador_som.play(); create_tween().tween_property(_gerador_som, "volume_db", MOTOR, 3.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART); Ilha.marcar(&"gerador_ligado"); gerador_ligou.emit(); acender_postes(true)
 
 func acender_postes(aos_poucos: bool) -> void:
 	for i in postes.size():

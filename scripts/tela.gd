@@ -181,7 +181,7 @@ func _regua(v: Control, t: String, k: String, a: float, b: float) -> void:
 	var h := HBoxContainer.new(); var l := Label.new(); l.text = t; l.custom_minimum_size.x = 390; h.add_child(l); var s := HSlider.new(); s.min_value = a; s.max_value = b; s.step = 0.05; s.value = Ilha.opcoes[k]; s.size_flags_horizontal = Control.SIZE_EXPAND_FILL; s.size_flags_vertical = Control.SIZE_SHRINK_CENTER; s.value_changed.connect(func(x: float) -> void: Ilha.opcoes[k] = x; Ilha.aplicar_opcoes()); h.add_child(s); v.add_child(h)
 
 func alternar_pausa() -> void:
-	var p := not get_tree().paused; get_tree().paused = p; _pausa.visible = p; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if p else Input.MOUSE_MODE_CAPTURED; _encher_lista(); _dica.visible = not p; _barra.visible = not p; if not p: Ilha.salvar_opcoes()
+	var p := not get_tree().paused; get_tree().paused = p; _pausa.visible = p; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if p else Input.MOUSE_MODE_CAPTURED; _encher_lista(); _dica.visible = not p; _barra.visible = not p; _leg.visible = not p; _leg_quem.visible = not p; if not p: Ilha.salvar_opcoes()
 	if p: (_pausa.find_children("*", "Button", true, false)[0] as Button).grab_focus()
 
 ## Folha aberta na mão: o jogador para, a noite continua. E ou Esc fecha.

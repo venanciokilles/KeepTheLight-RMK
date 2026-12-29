@@ -73,7 +73,7 @@ func dedos(lado: String, f: float, pol := -1.0) -> void:
 
 ## Olha para um ponto do mundo com o pescoço e a cabeça, até onde o pescoço deixa.
 func olha(alvo: Vector3, peso := 1.0, lim := 62.0) -> void:
-	var c: Vector3 = _pos["cabeca"]; var dp: Quaternion = _D["peito"]; var d := dp.inverse() * (to_local(alvo) - c); var y := clampf(atan2(d.x, d.z), -deg_to_rad(lim), deg_to_rad(lim)); var x := clampf(-atan2(d.y, Vector2(d.x, d.z).length()), -0.6, 0.75)
+	var c: Vector3 = _pos["cabeca"]; var dp: Quaternion = _D["peito"]; var d := dp.inverse() * (to_local(alvo) - c); var y := clampf(atan2(d.x, d.z), -deg_to_rad(lim), deg_to_rad(lim)); var x := clampf(-atan2(d.y, Vector2(d.x, d.z).length()), -0.6, 0.75); y *= smoothstep(0.15, 0.6, Vector2(d.x, d.z).length() / maxf(d.length(), 0.001)) # curvada, com o alvo na linha da coluna, o giro para o lado não quer dizer nada: torcia o pescoço
 	q["pescoco"] = Quaternion.from_euler(Vector3(x * 0.4, y * 0.4, 0) * peso); q["cabeca"] = Quaternion.from_euler(Vector3(x * 0.6, y * 0.6, 0) * peso)
 
 var _boca := 0.0

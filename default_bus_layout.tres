@@ -1,0 +1,61 @@
+[gd_resource type="AudioBusLayout" format=3]
+
+[sub_resource type="AudioEffectHardLimiter" id="teto"]
+resource_name = "Teto"
+ceiling_db = -1.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="corta"]
+resource_name = "Parede"
+cutoff_hz = 20000.0
+
+[sub_resource type="AudioEffectReverb" id="eco_corpo"]
+resource_name = "EcoCorpo"
+
+[sub_resource type="AudioEffectReverb" id="eco_voz"]
+resource_name = "EcoVoz"
+
+[resource]
+bus/0/name = &"Master"
+bus/0/solo = false
+bus/0/mute = false
+bus/0/bypass_fx = false
+bus/0/volume_db = 0.0
+bus/0/send = &""
+bus/0/effect/0/effect = SubResource("teto")
+bus/0/effect/0/enabled = true
+bus/1/name = &"Fora"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("corta")
+bus/1/effect/0/enabled = true
+bus/2/name = &"Corpo"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("eco_corpo")
+bus/2/effect/0/enabled = true
+bus/3/name = &"Voz"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("eco_voz")
+bus/3/effect/0/enabled = true
+bus/4/name = &"Mundo"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"
+bus/5/name = &"Golpe"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"Master"

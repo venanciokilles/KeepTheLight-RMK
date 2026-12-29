@@ -42,6 +42,10 @@ var pilha := 0.62 ## 0..1; descansando apagada, recupera um resto
 var folego := 1.0
 var cansado := false
 var travado := false
+var vista_solta := false: ## travado, mas ainda pode olhar um pouco em volta
+	set(v): vista_solta = v; _vista_c = rotation.y
+var _vista_c := 0.0
+var _do_foco := 0.0 ## acabou de apertar os olhos: a vista abre devagar
 var lanterna_ligada := true
 var alvo: Interagivel
 var _tinha := false ## havia alvo no quadro anterior: ele pode ter deixado de existir
@@ -169,9 +173,10 @@ func _sorteia(n: String) -> AudioStream:
 func _tocar_clique(n: String) -> void: _clique.stream = load("res://sons/%s.ogg" % n); _clique.pitch_scale = randf_range(0.96, 1.04); _clique.play()
 
 func _unhandled_input(e: InputEvent) -> void:
-	if travado or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED: return
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or travado and not (vista_solta and e is InputEventMouseMotion): return
 	if e is InputEventMouseMotion:
 		var s: float = 0.0021 * float(Ilha.opcoes.sensibilidade) * minf(camera.fov / 70.0, 1.0); var mv: Vector2 = e.screen_relative; rotate_y(-mv.x * s); camera.rotation.x = clampf(camera.rotation.x - mv.y * s, -1.45, 1.45); _giro += mv * s
+		if travado: rotation.y = _vista_c + clampf(wrapf(rotation.y - _vista_c, -PI, PI), -0.75, 0.75); camera.rotation.x = clampf(camera.rotation.x, -0.80, 0.45)
 	elif e.is_action_pressed("lanterna"): alternar_lanterna()
 	elif e.is_action_pressed("trocar_luz"): trocar_luz()
 	elif e.is_action_pressed("interagir") and not e.is_echo(): _toque = true
@@ -279,7 +284,8 @@ func _camera(dt: float) -> void:
 	if _p_atu == Vector3.INF: return
 	var f := Engine.get_physics_interpolation_fraction(); var p := _p_ant.lerp(_p_atu, f); var vh := Vector3(velocity.x, 0, velocity.z); _solto_t = 0.0 if is_on_floor() else _solto_t + dt; var no_chao := _solto_t < 0.15; var vel := vh.length() if no_chao else 0.0
 	if _y == INF: _y = p.y; _y1 = p.y
-	var rap := 1.0 - exp(-dt * (24.0 if no_chao else 60.0)); _y1 = clampf(lerpf(_y1, p.y, rap), p.y - 0.36, p.y + 0.36); _y = lerpf(_y, _y1, rap); p.y = _y
+	var rap := 1.0 - exp(-dt * (lerpf(24.0, 13.0, smoothstep(0.14, 0.34, absf(p.y - _y))) if no_chao else 60.0)); # degrau alto: a cabeça acompanha mais devagar
+	_y1 = clampf(lerpf(_y1, p.y, rap), p.y - 0.36, p.y + 0.36); _y = lerpf(_y, _y1, rap); p.y = _y
 	var m := float(Ilha.opcoes.balanco); _amp = lerpf(_amp, clampf(vel / ANDAR, 0.0, 1.0) + 0.55 * smoothstep(ANDAR * 1.15, CORRER, vel), 1.0 - exp(-dt * 6.0)); var a := _amp * m; var cu := cuidado * (1.0 - smoothstep(ANDAR * 1.15, CORRER, vel)); var c := lerpf(_fase_ant, _fase, f)
 	_ar += dt * lerpf(3.9, 1.25, smoothstep(0.05, 0.8, folego)); var ar := lerpf(2.6, 1.0, smoothstep(0.05, 0.8, folego)) * m; var t := Ilha.tempo
 	# passada: mais baixa logo depois do contato, mais alta no meio, e o peso vai para o pé que ficou
@@ -294,14 +300,16 @@ func _camera(dt: float) -> void:
 	_cabeca.position = global_basis.inverse() * (p - global_position) + Vector3(0, ALTURA_OLHO - 0.62 * smoothstep(0.0, 1.0, agacha), 0) + pos + Vector3(0, tr.y * 0.22, 0); _cabeca.rotation = gir + Vector3(inc.x + tr.x * 0.06, 0, inc.z + tr.z * 0.05)
 	if olhar_casaco > 0.0: # espia a June sem mexer na mira
 		var pe := olhar_casaco * (1.0 - smoothstep(0.55, 1.05, absf(camera.rotation.x))); _cabeca.rotation.x += minf(-0.62 - camera.rotation.x, 0.0) * pe; _cabeca.rotation.y += 0.30 * pe
-	camera.fov = lerpf(camera.fov, foco if foco > 0.0 else 70.0 + 6.0 * smoothstep(ANDAR * 1.2, CORRER, vel), 1.0 - exp(-dt * (1.2 if foco > 0.0 else 3.2)))
+	_do_foco = 1.0 if foco > 0.0 else move_toward(_do_foco, 0.0, dt / 3.0)
+	camera.fov = lerpf(camera.fov, foco if foco > 0.0 else 70.0 + 6.0 * smoothstep(ANDAR * 1.2, CORRER, vel), 1.0 - exp(-dt * (1.2 if foco > 0.0 else lerpf(3.2, 1.1, smoothstep(0.0, 0.5, _do_foco)))))
 	_mexer_braco(dt, c, lado, lv); _dar_mao(dt)
 
 ## O braço é do corpo, não da tela: atrasa quando se vira, balança contra a passada, recolhe diante da parede e descansa parado.
 func _mexer_braco(dt: float, c: float, lado: float, lv: Vector3) -> void:
 	var acesa := velha_ligada if na_velha else lanterna_ligada; var t := Ilha.tempo; var corr := smoothstep(ANDAR * 1.15, CORRER, lv.length()); var a := minf(_amp, 1.0) * lerpf(1.0, 1.75, corr)
 	var o := camera.global_position; var b := camera.global_basis; var r := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(o, o + b * Vector3(0.24 * _lado, -0.16, -1.05), 1))
-	_perto = lerpf(_perto, 0.0 if r.is_empty() else smoothstep(1.05, 0.45, o.distance_to(r.position)), 1.0 - exp(-dt * 7.0)); _parado = _parado + dt if _amp < 0.08 and _giro_v.length() < 0.25 else maxf(_parado - dt * 6.0, 0.0); var desc := smoothstep(2.5, 6.0, _parado)
+	var pt := 0.0 if r.is_empty() else smoothstep(1.05, 0.45, o.distance_to(r.position)); _perto = lerpf(_perto, pt, 1.0 - exp(-dt * (16.0 if pt > _perto else 6.0))); # recolhe depressa, solta sem pressa
+	_parado = _parado + dt if _amp < 0.08 and _giro_v.length() < 0.25 else maxf(_parado - dt * 6.0, 0.0); var desc := smoothstep(2.5, 6.0, _parado)
 	var gv := _giro_v.clamp(Vector2(-6, -6), Vector2(6, 6)); var pit := camera.rotation.x; _passar(dt, corr); gv.x *= _lado; lv.x *= _lado; lado *= _lado # daqui para baixo é a conta da mão direita; a esquerda é o espelho
 	# as molas só respondem ao que é de repente (virar, parar, parede). A passada NÃO passa por elas: no mesmo ritmo, uma alimenta a outra e o braço rebola
 	var g := _braco.passo(Vector3(
@@ -421,8 +429,11 @@ func _dar_mao(dt: float) -> void:
 	var ombro := global_position + global_basis * Vector3(-0.20, 1.27 - 0.62 * agacha, 0.0); var k := smoothstep(0.0, 1.0, _dada); var onde := mao_dada if mao_dada != Vector3.INF else _onde_dada; _onde_dada = onde; if cuidado > 0.0: onde += desvio() * cuidado; ombro += desvio() * cuidado
 	var pos := (camera.global_transform * Vector3(-0.42, -0.78, -0.02)).lerp(onde + Vector3(0, 0.035, 0) - (onde - ombro).normalized() * 0.05, k); var f := (pos - ombro).normalized(); f = (f * Vector3(1, 0.85, 1)).normalized()
 	_livre.global_transform = Transform3D(Basis.looking_at(f, Vector3.UP) * Basis(Vector3.BACK, -0.95) * Basis(Vector3.RIGHT, -0.18), pos)
-	var mg := _mangas[1]; var ate := (mg.get_parent() as Node3D).global_transform.affine_inverse() * (ombro + global_basis * Vector3(-0.10, -0.12, 0.16)) - mg.position; var e := MANGA.normalized(); var est := maxf(ate.length() / MANGA.length(), 1.0) - 1.0
-	mg.basis = Basis(Quaternion(e, ate.normalized())) * Basis(Vector3(1.08 + est * e.x * e.x, est * e.x * e.y, est * e.x * e.z), Vector3(est * e.x * e.y, 1.08 + est * e.y * e.y, est * e.y * e.z), Vector3(est * e.x * e.z, est * e.y * e.z, 1.08 + est * e.z * e.z))
+	var mg := _mangas[1]; var ate := (mg.get_parent() as Node3D).global_transform.affine_inverse() * (ombro + global_basis * Vector3(-0.10, -0.12, 0.16)) - mg.position; mg.basis = estica_manga(ate)
+## Vira a manga para o ombro e estica o que faltar, para ela nunca acabar no ar.
+static func estica_manga(ate: Vector3) -> Basis:
+	var e := MANGA.normalized(); var est := maxf(ate.length() / MANGA.length(), 1.0) - 1.0
+	return Basis(Quaternion(e, ate.normalized())) * Basis(Vector3(1.08 + est * e.x * e.x, est * e.x * e.y, est * e.x * e.z), Vector3(est * e.x * e.y, 1.08 + est * e.y * e.y, est * e.y * e.z), Vector3(est * e.x * e.z, est * e.y * e.z, 1.08 + est * e.z * e.z))
 var _onde_dada := Vector3.ZERO
 
 ## Mão viva: de tempos em tempos um dedo alivia, a pegada se ajeita do mindinho ao indicador ou o punho aperta. 0 = fechada, 1 = aberta, negativo = apertando.
@@ -482,7 +493,7 @@ func _pisar(corre: bool) -> void:
 var _na_neve := false
 func _marcar(r: Dictionary, corre: bool, tipo: String) -> void:
 	var frente := Vector3(velocity.x, 0, velocity.z).normalized(); if frente.length() < 0.5: return
-	var p: Vector3 = r.position + frente.cross(Vector3.UP) * 0.095 * _pe + frente * 0.10; var n := Ilha.neve_em(p, r.collider.get_meta("piso", "") == "terreno", r.normal) if not coberto else 0.0
+	var p: Vector3 = r.position + frente.cross(Vector3.UP) * 0.095 * _pe + frente * 0.10; var n := Ilha.neve_em(p, r.collider.get_meta("piso", "") == "terreno", r.normal) if not coberto and global_position.y < 40.0 else 0.0 # na galeria do farol o vento não deixa a neve assentar
 	_na_neve = n > 0.35
 	if _na_neve: _solado = 9; pegadas.pisar(p, r.normal, frente, _pe, lerpf(0.72, 1.0, n), corre)
 	elif _solado > 0 and (tipo == "madeira" or tipo == "pedra"): _solado -= 1; pegadas.molhar(p, r.normal, frente, _pe, _solado / 9.0)

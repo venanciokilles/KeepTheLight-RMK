@@ -2,7 +2,6 @@ class_name RoteiroAto3
 extends RoteiroAto2
 ## A menina que conta a luz, e o caminho de volta de mãos dadas.
 
-var june: June
 
 func trazer_june(p: Vector3, g: float) -> June:
 	if not is_instance_valid(june): june = June.criar(self, j, p, g); Voz.fontes["JUNE"] = june.corpo
@@ -45,7 +44,7 @@ func _reencontro(u: June) -> void:
 	calma = 1.4
 	objetivo("Fale com ela"); var d := toque(u, Vector3(0, 0.8, 0), Vector3(1.2, 1.7, 0.7), "Dizer: a luz tá acesa, Juninha", Callable()); d.alcance = 0.0; await d.usado; d.queue_free(); objetivo(""); await seg(0.5); await conversa(["e20", 0.9])
 	# ela corre e abraça
-	jg.travado = true; u.cara.medo = 0.0; u.cara.sorriso = 0.35; Voz.falar("j24"); Voz.musica("musica_caixinha", -17.0, 4.0); await seg(2.3); u.modo = June.VAI; u.rapidez = 2.1; Voz.som("botinhas", u, -4.0, 3.0)
+	jg.travado = true; u.cara.medo = 0.0; u.cara.sorriso = 0.35; Voz.falar("j24"); Voz.musica("musica_caixinha", -17.0, 4.0); await seg(2.3); u.modo = June.VAI; u.rapidez = 2.1; _corrida = Voz.som("botinhas", u, -4.0, 3.0)
 	await _abraca(true); await ate(func() -> bool: return Voz.livre()); await seg(2.8); await conversa(["j25", 1.0, "e34", 1.8]); await _abraca(false); await conversa(["e33", 0.7, "j30", 0.6])
 	jg.travado = false; Ilha.marcar(&"june_solta"); objetivo("Dê a capa a ela"); var c := toque(u, Vector3(0, 0.75, 0), Vector3(0.9, 1.4, 0.45), "Dar a capa", Callable(), 0.9); await c.usado; c.queue_free(); objetivo(""); await _veste(u)
 	u.cara.sorriso = 0.65; encara(u.cabeca, 6.0, 1.6); await conversa(["j26", 1.6]); u.cara.sorriso = 0.15; encara(u.cabeca, 4.5, 1.3); await conversa(["j12"]); create_tween().tween_property(jg, "agacha", 0.0, 3.8).set_trans(Tween.TRANS_SINE); Voz.musica("", -8.0, 6.0)
@@ -78,11 +77,12 @@ func _destrancou() -> void:
 	p.trancada = false; p._toque.texto = "Abrir"; Ilha.marcar(&"casa_sirene_aberta")
 
 ## Ela vem até ele e se agarra; ele se ajoelha.
+var _corrida: Node ## os passinhos dela, até chegar nele
 func _abraca(sim: bool) -> void:
 	if sim:
 		var f := june.global_position - jg.global_position; f.y = 0.0; f = f.normalized(); june.destino = jg.global_position + f * 0.42 - jg.global_basis.x * 0.10; encara(june.cabeca, 1.7, 3.5); var w := create_tween(); w.tween_property(jg, "agacha", 0.24, 1.7).set_trans(Tween.TRANS_SINE); var t := 0.0
 		while t < 2.6 and Vector2(june.global_position.x - june.destino.x, june.global_position.z - june.destino.z).length() > 0.12: t += get_process_delta_time(); await quadro()
-		june.modo = June.PARADA; june.abraco_alvo = 1.0; jg.segurando_mao = 1.0; Voz.som("casaco_3", jg, -4.0); jg.tremer(0.18); w = create_tween().set_trans(Tween.TRANS_SINE); w.tween_property(jg.camera, "rotation:x", -0.62, 2.2); w.parallel().tween_property(jg, "rotation:y", jg.rotation.y - 0.10, 2.2)
+		Voz.some(_corrida, 0.12); june.modo = June.PARADA; june.abraco_alvo = 1.0; jg.segurando_mao = 1.0; Voz.som("casaco_3", jg, -4.0); jg.tremer(0.18); w = create_tween().set_trans(Tween.TRANS_SINE); w.tween_property(jg.camera, "rotation:x", -0.62, 2.2); w.parallel().tween_property(jg, "rotation:y", jg.rotation.y - 0.10, 2.2)
 	else:
 		june.abraco_alvo = 0.0; jg.segurando_mao = 0.0; var f := june.global_position - jg.global_position; f.y = 0.0; june.modo = June.VAI; june.de_re = true; june.rapidez = 0.48; june.destino = jg.global_position + f.normalized() * 0.92; encara(june.cabeca, 2.4, 1.9); await seg(2.0); june.modo = June.PARADA; june.de_re = false; june.olhar = func() -> Vector3: return jg.camera.global_position
 		create_tween().tween_property(jg, "agacha", 0.55, 1.9).set_trans(Tween.TRANS_SINE)
@@ -93,8 +93,8 @@ func _veste(u: June) -> void:
 	var gola := Marker3D.new(); m.add_child(gola); gola.position = Vector3(-0.115, 0.47, 0.03); jg.mao_no = gola; jg.segurando_mao = 1.0
 	Voz.som("casaco_5", jg, -2.0); var w := create_tween().set_trans(Tween.TRANS_SINE); w.tween_property(m, "position", Vector3(-0.10, -0.32, -0.66), 1.4); await w.finished; await seg(1.4)
 	# ele passa a capa em volta dela: o pano toma a vista inteira e, quando desce, ela já está dentro
-	Voz.som("casaco_2", jg, 0.0); w = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); w.tween_property(m, "position", Vector3(0.0, 0.02, -0.17), 0.85); w.parallel().tween_property(m, "rotation_degrees", Vector3(88, 0, 0), 0.85); w.parallel().tween_property(m, "scale", Vector3.ONE * 1.05, 0.85); await w.finished
-	u.vestir(true); jg.segurando_mao = 0.0; w = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT); w.tween_property(m, "position", Vector3(0.0, -1.35, -0.30), 0.80); await w.finished; jg.mao_no = null; jg.mao_fixa = Vector3.INF; jg.mao_dada = Vector3.INF; m.queue_free(); Voz.som("casaco_3", u, -4.0); await seg(1.5)
+	Voz.som("casaco_2", jg, 0.0); w = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); w.tween_property(m, "position", Vector3(0.0, 0.02, -0.36), 0.85); w.parallel().tween_property(m, "rotation_degrees", Vector3(80, 0, 0), 0.85); w.parallel().tween_property(m, "scale", Vector3.ONE * 1.30, 0.85); await w.finished
+	u.vestir(true); jg.segurando_mao = 0.0; w = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT); w.tween_property(m, "position", Vector3(0.0, -1.45, -0.62), 0.80); w.parallel().tween_property(m, "rotation_degrees", Vector3(18, 0, 0), 0.50); await w.finished; jg.mao_no = null; jg.mao_fixa = Vector3.INF; jg.mao_dada = Vector3.INF; m.queue_free(); Voz.som("casaco_3", u, -4.0); await seg(1.5)
 
 # ------------------------------------------------------------------ 11. de mãos dadas
 var _fim_conversa := false
@@ -102,7 +102,7 @@ func cena_11() -> void:
 	var casa: Node3D = mundo.nomeados.Casa; var janela := casa.to_global(Vector3(-5.05, 0.0, -1.55))
 	if not is_instance_valid(june): trazer_june(jg.global_position + jg.global_basis * Vector3(-0.6, 0, -0.5), jg.rotation.y + PI)
 	june.vestir(true); june.olhar = null; june.modo = June.PARADA; dar_as_maos(true); june.cara = {"medo": 0.0, "dor": 0.0, "sorriso": 0.25}
-	if j.volta_em in ["janela", "fuga"]: var de := casa.to_global(Vector3(-15.0, 0.0, -9.0)); de.y = Ilha.altura(de.x, de.z) + 0.5; colocar(de, 2.5); june.por_em(de + Vector3(0.6, 0, 0), 0.0)
+	if j.volta_em in ["janela", "fuga"]: var de := casa.to_global(Vector3(-15.0, 0.0, -9.0)); de.y = Ilha.altura(de.x, de.z) + 0.5; colocar(de, 2.5 if j.volta_em == "janela" else atan2(de.x - 1.6, de.z - 46.5)); june.por_em(jg.global_position + jg.global_basis * Vector3(-0.45, 0, -0.75), jg.rotation.y + PI)
 	if j.volta_em in ["janela", "fuga"]: _ja_deu()
 	else: june.tirar_casaco()
 	if j.volta_em != "fuga":
@@ -154,15 +154,18 @@ func _foge(casa: Node3D, janela: Vector3) -> void:
 	_avisa_na_fuga(); var pf: Porta = mundo.portas.farol; await ate(func() -> bool: return longe(pf.global_position) < 6.5); if not pf.aberta: pf._usar(0.45)
 	await ate(func() -> bool: return clima.tipo_teto == "farol" and clima.dentro > 0.6 and mundo.farol.to_local(jg.global_position).z < 2.9)
 	# a porta bate atrás deles; não segura por muito tempo
-	pf._usar(0.18); Voz.som("porta_bate", pf, 3.0, 8.0); jg.tremer(0.8); june.na_escada = true; pf._toque.collision_layer = 0; b.modo = Criatura.PARADA; b.visible = false; Voz.reagir("s_perto")
-	_solta_do_casaco(); await seg(3.4); if Voz.livre(): Voz.falar("j9")
-	Voz.som("porta_bate", pf, 5.0, 10.0, 0.8); jg.tremer(0.7); await seg(2.2); Voz.som("porta_bate", pf, 6.0, 10.0, 0.7); jg.tremer(1.0); pf._usar(0.12); await seg(0.6)
+	pf._usar(0.18); Voz.som("porta_bate", pf, -1.0, 8.0); jg.tremer(0.8); june.na_escada = true; pf._toque.collision_layer = 0; b.modo = Criatura.PARADA; b.visible = false; Voz.reagir("s_perto")
+	_solta_do_casaco(); await seg(2.6)
+	Voz.som("porta_bate", pf, 1.0, 10.0, 0.8); jg.tremer(0.7); await seg(0.9); if Voz.livre(): Voz.falar("j9")
+	await seg(2.4); Voz.som("porta_bate", pf, 2.0, 10.0, 0.7); jg.tremer(1.0); pf._usar(0.12); await seg(0.6)
 	b.surgir(pf.global_position, Criatura.PARADA); b.entrar_na_escada(mundo.farol, -1.0); var dito := false
 	while jg.global_position.y - mundo.farol.global_position.y < 21.6:
 		await quadro(); if not dito and jg.global_position.y - mundo.farol.global_position.y > 8.0 and Voz.livre(): dito = true; Voz.falar("c2", b, 8.0)
 	b.modo = Criatura.PARADA; b.visible = false; j.volta_em = ""; Ilha.marcar(&"no_farol"); Voz.musica("", -8.0, 3.0); june.modo = June.MAO; jg.puxado = 0.0; await seg(1.0)
 const CAMINHO_FAROL := [Vector2(4.5, 55), Vector2(1.6, 46.5), Vector2(4.8, 38.5), Vector2(7.6, 30), Vector2(9.0, 20), Vector2(8.6, 10), Vector2(5.5, 1.5), Vector2(4.0, -2.5), Vector2(4.2, -5.6)]
-func _avisa_na_fuga() -> void: await seg(4.5); await ate(func() -> bool: return Voz.livre()); await Voz.falar("j33"); await seg(5.0); if Voz.livre() and june.modo == June.PUXA and not june.na_escada: Voz.falar("s_luz")
+func _avisa_na_fuga() -> void:
+	var m: int = j.mortes; await seg(4.5); await ate(func() -> bool: return Voz.livre()); if j.mortes != m or j._morrendo: return
+	await Voz.falar("j33"); await seg(5.0); if j.mortes == m and not j._morrendo and Voz.livre() and june.modo == June.PUXA and not june.na_escada: Voz.falar("s_luz")
 
 ## Na escada não cabem os dois lado a lado: ele solta o ombro dela e dá a mão.
 func _solta_do_casaco() -> void:
@@ -203,4 +206,4 @@ func _segura_casaco(m: Dictionary, direita: Node3D, pulso: Node3D) -> void:
 		if u.casaco: u.casaco.maos = [e, d] as Array[Vector3]
 		var fora: float = m.vai; jg.mao_fixa = e.lerp(jg.to_global(Vector3(-0.34, 0.55, -0.15)), fora); var pd := d.lerp(jg.to_global(Vector3(0.34, 0.55, -0.15)), fora); var om := jg.global_position + jg.global_basis * Vector3(0.20, 1.27 - 0.62 * jg.agacha, 0.0); var f := ((pd - om).normalized() * Vector3(1, 0.85, 1)).normalized()
 		direita.global_transform = Transform3D(Basis.looking_at(f, up) * Basis(Vector3.BACK, 0.95) * Basis(Vector3.RIGHT, -0.18), pd + up * 0.035 - (pd - om).normalized() * 0.05)
-		var ate := direita.global_transform.affine_inverse() * (om + jg.global_basis * Vector3(0.10, -0.12, 0.16)) - pulso.position; pulso.basis = Basis(Quaternion(Jogador.MANGA.normalized(), ate.normalized())); await quadro()
+		var ate := direita.global_transform.affine_inverse() * (om + jg.global_basis * Vector3(0.10, -0.12, 0.16)) - pulso.position; pulso.basis = Jogador.estica_manga(ate); await quadro()

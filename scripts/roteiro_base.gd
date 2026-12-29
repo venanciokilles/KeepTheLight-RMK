@@ -38,7 +38,11 @@ func conversa(l: Array, onde: Node3D = null) -> void:
 	for x: Variant in l:
 		if x is String: await ate(func() -> bool: return not tela.lendo); await Voz.falar(x, onde); await seg(0.35 * calma)
 		else: await seg(float(x) * calma)
-func chiado(liga: bool, db := -15.0) -> void: Voz.som("radio_chiado" if liga else "radio_estatica", radio, db, 2.0) if liga else Voz.som("fita_desliga", radio, db - 4.0, 2.0)
+var _chia: Node ## a estática que está no ar: some quando ele solta o botão
+func chiado(liga: bool, db := -15.0, onde: Node3D = radio) -> void:
+	Voz.some(_chia, 0.12); _chia = null
+	if liga: _chia = Voz.som("radio_chiado", onde, db, 2.0)
+	else: Voz.som("fita_desliga", onde, db - 4.0, 2.0)
 
 ## Chamada no rádio de mão: estala, fala, corta.
 func chamada(l: Array) -> void: chiado(true); await seg(0.7); await conversa(l); chiado(false)
@@ -92,6 +96,6 @@ func preparar(n: int) -> void:
 	var guarda := Ilha.marcos.keys().filter(func(m: StringName) -> bool: return String(m).begins_with("x_") or m == &"lanterna_velha")
 	Ilha.marcos.clear(); for m: StringName in guarda: Ilha.marcos[m] = true
 	for k: int in FEITO: if k <= n: for m: StringName in FEITO[k]: Ilha.marcos[m] = true
-	Ilha.perigo = 0.0; Voz.calar(); Voz.fita = false; Voz.quieto = false; Voz.calar_mundo(0.0, 0.2); Voz.musica("", -8.0, 1.0); tela.fita_kasseta = 0.0; tela.branco = 0.0; tela.data(""); tela.sem_pausa = false; jg.foco = 0.0; jg.segurando_mao = 0.0; jg.limite_vel = INF; jg.puxado = 0.0; jg.agacha = 0.0; jg.olhar_casaco = 0.0; jg.cuidado = 0.0; jg.sem_casaco = false; calma = 1.0; jg.sem_acender = false; jg.mao_nua = false; jg.mao_fixa = Vector3.INF; mundo.farol.queima = 0.0; mundo.alavanca.rotation_degrees.x = 0.0; clima.mudar_hora("noite")
+	Ilha.perigo = 0.0; Voz.calar(); Voz.fita = false; Voz.quieto = false; Voz.calar_mundo(0.0, 0.2); Voz.musica("", -8.0, 1.0); tela.fita_kasseta = 0.0; tela.branco = 0.0; tela.data(""); tela.sem_pausa = false; mundo.farol.segura = false; jg.vista_solta = false; jg.foco = 0.0; jg.segurando_mao = 0.0; jg.limite_vel = INF; jg.puxado = 0.0; jg.agacha = 0.0; jg.olhar_casaco = 0.0; jg.cuidado = 0.0; jg.sem_casaco = false; calma = 1.0; jg.sem_acender = false; jg.mao_nua = false; jg.mao_fixa = Vector3.INF; mundo.farol.queima = 0.0; mundo.alavanca.rotation_degrees.x = 0.0; clima.mudar_hora("noite")
 	mundo.energia_ja(n >= 6, n >= 7); Ilha.definir_capitulo(maxi(n, 2), true); jg.sem_luz = n < 3; if n >= 3 and not jg.na_velha: jg.lanterna_ligada = true
 	mundo.portas_galpao(n != 8 or j.volta_em != "", 0.01); jg.tem_velha = Ilha.tem(&"lanterna_velha"); var ps: Porta = mundo.portas.sirene; ps.trancada = n < 11; ps.aviso_trancada = "Trancada. O cadeado é novo." if n < 11 else ""
