@@ -32,3 +32,5 @@ Falas em português, com textos e legendas em português e inglês.
 ## Créditos
 
 Texturas de base: Poly Haven e ambientCG, licença CC0 (lista em `texturas/CREDITOS.txt`).
+
+Os modelos de June, Ellis, Harlan e Pell foram gerados com o [Meshy](https://www.meshy.ai/) e ajustados no Blender. As vozes e parte dos sons foram feitas com o [ElevenLabs](https://elevenlabs.io/).
