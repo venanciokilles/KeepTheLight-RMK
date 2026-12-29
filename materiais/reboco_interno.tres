@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/superficie.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/reboco_cor.png" id="1"]
+[ext_resource type="Texture2D" path="res://texturas/reboco_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://texturas/mascara.png" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/cor_tex = ExtResource("1")
+shader_parameter/normal_tex = ExtResource("2")
+shader_parameter/mascara = ExtResource("3")
+shader_parameter/matiz = Color(0.639, 0.612, 0.549, 1)
+shader_parameter/escala = 0.35
+shader_parameter/tinta = Color(0.624, 0.639, 0.588, 1)
+shader_parameter/tinta_qtd = 0.58
+shader_parameter/sal = 0.5
+shader_parameter/limo = 0.5
+shader_parameter/escorrido = 0.6
+shader_parameter/variacao = 0.0
+shader_parameter/relevo = 0.45

@@ -1,0 +1,10 @@
+Texturas de Poly Haven (polyhaven.com), licença CC0:
+pedra: lichen_rock
+terra: brown_mud_02
+grama: sparse_grass
+areia: damp_beach_sand_02
+reboco: grey_plaster_02
+metal: rust_coarse_01
+tecido: rough_linen
+madeira e mascara: geradas por arte/python/texturas.py
+Neve: Snow010A e borracha: Leather026, de ambientCG (ambientcg.com), licença CC0

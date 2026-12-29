@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://shaders/vidro.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/mascara.png" id="1"]
+[ext_resource type="Texture2D" path="res://texturas/geada.png" id="2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/mascara = ExtResource("1")
+shader_parameter/geada = ExtResource("2")
+shader_parameter/cor = Color(0.133, 0.114, 0.082, 1)
+shader_parameter/brilho = Color(1.000, 0.655, 0.282, 1)
+shader_parameter/forca = 0.22
+shader_parameter/opaco = 1.0
+shader_parameter/gotas = 0.0

@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=11 format=3]
+
+[ext_resource type="Shader" path="res://shaders/terreno.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/grama_cor.png" id="1"]
+[ext_resource type="Texture2D" path="res://texturas/terra_cor.png" id="2"]
+[ext_resource type="Texture2D" path="res://texturas/areia_cor.png" id="3"]
+[ext_resource type="Texture2D" path="res://texturas/pedra_cor.png" id="4"]
+[ext_resource type="Texture2D" path="res://texturas/grama_normal.png" id="5"]
+[ext_resource type="Texture2D" path="res://texturas/terra_normal.png" id="6"]
+[ext_resource type="Texture2D" path="res://texturas/areia_normal.png" id="7"]
+[ext_resource type="Texture2D" path="res://texturas/pedra_normal.png" id="8"]
+[ext_resource type="Texture2D" path="res://texturas/mascara.png" id="9"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/grama = ExtResource("1")
+shader_parameter/terra = ExtResource("2")
+shader_parameter/areia = ExtResource("3")
+shader_parameter/pedra = ExtResource("4")
+shader_parameter/grama_n = ExtResource("5")
+shader_parameter/terra_n = ExtResource("6")
+shader_parameter/areia_n = ExtResource("7")
+shader_parameter/pedra_n = ExtResource("8")
+shader_parameter/mascara = ExtResource("9")

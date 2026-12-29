@@ -1,0 +1,450 @@
+[
+ {
+  "id": "recibo",
+  "modelo": "papel",
+  "em": "",
+  "pos": [
+   -2.52,
+   3.2,
+   114.28
+  ],
+  "rot": [
+   0,
+   25,
+   0
+  ],
+  "libera": "",
+  "rotulo": "Ler a nota",
+  "caixa": [
+   0.4,
+   0.25,
+   0.4
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Nota de entrega, setembro de 1987",
+   "en": "Delivery slip, September 1987"
+  },
+  "texto": {
+   "pt": "Querosene, 40 litros.\nPilhas, 12.\nFitas virgens, 6.\nSopa de letrinhas, 24 latas.\nGiz de cera, 1 caixa.\n\nEmbaixo, com outra letra:\n\"Sopa de letrinhas, Arthur? Na sua idade? — Harlan\"",
+   "en": "Kerosene, 40 liters.\nBatteries, 12.\nBlank tapes, 6.\nAlphabet soup, 24 cans.\nCrayons, 1 box.\n\nBelow, in another hand:\n\"Alphabet soup, Arthur? At your age? — Harlan\""
+  },
+  "sobe": 0.085
+ },
+ {
+  "id": "jornal",
+  "modelo": "jornal",
+  "em": "Casa",
+  "pos": [
+   -2.7,
+   1.6,
+   -1.95
+  ],
+  "rot": [
+   0,
+   70,
+   0
+  ],
+  "libera": "",
+  "rotulo": "Ler o jornal",
+  "caixa": [
+   0.5,
+   0.25,
+   0.5
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Jornal de 21 de outubro de 1985",
+   "en": "Newspaper, October 21, 1985"
+  },
+  "texto": {
+   "pt": "BARCO DE PESCA AFUNDA PERTO DE CARROW ROCK\n\nUm pescador foi resgatado na noite de sábado por um cargueiro. A filha dele, de oito anos, continua desaparecida.\n\n\"A gente só viu por causa da lanterna\", contou um marinheiro. \"Ele não largava. Já no convés, tivemos que abrir os dedos dele.\"\n\nNa margem, a lápis: oito anos. oito anos.",
+   "en": "FISHING BOAT LOST OFF CARROW ROCK\n\nA fisherman was pulled from the water Saturday night by a passing freighter. His daughter, eight, is still missing.\n\n\"We only saw him because of the lantern,\" a sailor said. \"He wouldn't let go of it. We had to open his fingers on deck.\"\n\nIn the margin, in pencil: eight years old. eight years old."
+  },
+  "sobe": 0.039
+ },
+ {
+  "id": "postal",
+  "modelo": "postal",
+  "em": "Galpao",
+  "pos": [
+   -1.05,
+   1.35,
+   -1.55
+  ],
+  "rot": [
+   0,
+   -18,
+   0
+  ],
+  "libera": "",
+  "rotulo": "Ler o cartão-postal",
+  "caixa": [
+   0.4,
+   0.25,
+   0.4
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Cartão-postal: um campo de trigo",
+   "en": "Postcard: a wheat field"
+  },
+  "texto": {
+   "pt": "Arthur,\nde noite o trigo faz barulho de mar, mas é só trigo. Daqui até a água são três dias de trem. Tem um quarto sobrando. Vem antes do inverno.\nRuth\n\nEmbaixo, a lápis, com outra letra:\nEla diz que me acha em qualquer lugar. Será que acha?",
+   "en": "Arthur,\nat night the wheat sounds like the sea, but it's only wheat. It's three days by train from here to any water. There's a spare room. Come before winter.\nRuth\n\nBelow, in pencil, in another hand:\nShe says she can find me anywhere. Can she?"
+  },
+  "sobe": -0.022
+ },
+ {
+  "id": "mala",
+  "modelo": "mala",
+  "em": "",
+  "pos": [
+   -68.0,
+   8.5,
+   68.8
+  ],
+  "rot": [
+   0,
+   130,
+   0
+  ],
+  "libera": "",
+  "rotulo": "Abrir a mala",
+  "caixa": [
+   0.8,
+   0.5,
+   0.6
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Uma mala pronta",
+   "en": "A packed suitcase"
+  },
+  "texto": {
+   "pt": "Roupa de homem, de inverno, bem dobrada. Por cima, um vestido azul com cheiro de guardado.\n\nDuas passagens de trem, só de ida, para setembro. Uma está no nome de Arthur Pell. Na outra, a mesma letra escreveu: Mary.\n\nNenhuma das duas foi usada.",
+   "en": "A man's winter clothes, neatly folded. On top, a blue dress that smells of storage.\n\nTwo train tickets, one way, for September. One is in Arthur Pell's name. On the other, the same hand wrote: Mary.\n\nNeither was ever used."
+  },
+  "sobe": 0.0
+ },
+ {
+  "id": "mary",
+  "modelo": "",
+  "em": "",
+  "pos": [
+   61.0,
+   14.75,
+   4.2
+  ],
+  "rot": [
+   0,
+   8,
+   0
+  ],
+  "libera": "",
+  "rotulo": "Ler a lápide",
+  "caixa": [
+   0.9,
+   1.2,
+   0.5
+  ],
+  "raio": false,
+  "titulo": {
+   "pt": "Mary Pell, 1924 – 1979",
+   "en": "Mary Pell, 1924 – 1979"
+  },
+  "texto": {
+   "pt": "\"Deixa a luz acesa, que eu já volto.\"\n\nO mato em volta desta é mais baixo que o das outras.",
+   "en": "\"Leave the light on, I'll be right back.\"\n\nThe weeds around this one are shorter than around the others."
+  },
+  "sobe": 0.0
+ },
+ {
+  "id": "cruz",
+  "modelo": "cruz",
+  "em": "",
+  "pos": [
+   74.0,
+   12.5,
+   68.5
+  ],
+  "rot": [
+   0,
+   -30,
+   0
+  ],
+  "libera": "",
+  "rotulo": "Olhar a cruz",
+  "caixa": [
+   0.8,
+   2.0,
+   0.5
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Uma cruz sem nome",
+   "en": "A cross with no name"
+  },
+  "texto": {
+   "pt": "É pequena, e mais nova que as do cemitério. Alguém pôs longe das outras.\n\nNão tem nome nem data. A terra embaixo dela nunca foi cavada.",
+   "en": "It's small, and newer than the ones in the graveyard. Somebody put it far from the rest.\n\nNo name, no date. The ground under it was never dug."
+  },
+  "sobe": -0.09
+ },
+ {
+  "id": "barquinho",
+  "modelo": "barquinho",
+  "em": "",
+  "pos": [
+   101.6,
+   8.5,
+   9.6
+  ],
+  "sobe": 0.0,
+  "rot": [
+   0,
+   40,
+   0
+  ],
+  "libera": "",
+  "rotulo": "Olhar o barquinho",
+  "caixa": [
+   0.4,
+   0.25,
+   0.4
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Um barquinho de lata",
+   "en": "A little tin boat"
+  },
+  "texto": {
+   "pt": "Feito à mão, com um pedaço de lençol no lugar da vela. São dois bonequinhos a bordo, de mãos dadas.\n\nAlguém já separou os dois, com uma faca. Depois colou de novo, com todo o cuidado.",
+   "en": "Handmade, with a scrap of bedsheet for a sail. Two little figures aboard, holding hands.\n\nSomebody cut them apart once, with a knife. Then glued them back together, very carefully."
+  }
+ },
+ {
+  "id": "faroleiros",
+  "modelo": "papel",
+  "em": "Farol",
+  "pos": [
+   -0.9,
+   1.3,
+   -1.4
+  ],
+  "rot": [
+   0,
+   150,
+   0
+  ],
+  "libera": "cap6",
+  "rotulo": "Ler a folha",
+  "caixa": [
+   0.4,
+   0.25,
+   0.4
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Faroleiros de Carrow Rock",
+   "en": "Keepers of Carrow Rock"
+  },
+  "texto": {
+   "pt": "1891 a 1902. E. Grady. Saiu de noite para responder alguém.\n1902 a 1919. Irmãos Voss. Um ouviu a mãe. O outro foi buscar o irmão.\n1919 a 1951. T. Hale. Nunca respondeu e nunca apagou. Morreu velho, na cama.\n1951 a          . A. Pell.\n\nNo pé da página: quem atende, fica com ele.",
+   "en": "1891 to 1902. E. Grady. Went out at night to answer someone.\n1902 to 1919. The Voss brothers. One heard their mother. The other went after his brother.\n1919 to 1951. T. Hale. Never answered, never let it go out. Died old, in bed.\n1951 to          . A. Pell.\n\nAt the foot of the page: whoever answers, it keeps."
+  },
+  "sobe": 0.085
+ },
+ {
+  "id": "desenho_june",
+  "modelo": "desenho_june",
+  "em": "Farol",
+  "pos": [
+   -3.475,
+   1.45,
+   1.265
+  ],
+  "rot": [
+   0,
+   110,
+   0
+  ],
+  "libera": "cap6",
+  "rotulo": "Olhar o desenho",
+  "caixa": [
+   0.5,
+   0.6,
+   0.5
+  ],
+  "raio": false,
+  "titulo": {
+   "pt": "Um desenho na parede",
+   "en": "A drawing on the wall"
+  },
+  "texto": {
+   "pt": "Querido Senhor Farol. Meu pai pesca de noite, e eu não consigo dormir até a sua luz passar na minha janela. Eu conto elas. Por favor, nunca apague. Com amor, June Marrow. P.S.: Eu desenhei você. Você é o alto.",
+   "en": "Dear Mister Lighthouse. My dad fishes at night, and I can't sleep until your light goes by my window. I count them. Please don't ever turn it off. Love, June Marrow. P.S. I drew you. You're the tall one."
+  },
+  "sobe": 0.0
+ },
+ {
+  "id": "conchas",
+  "modelo": "conchas",
+  "em": "",
+  "pos": [
+   -64.2,
+   8.5,
+   -63.2
+  ],
+  "rot": [
+   0,
+   160,
+   0
+  ],
+  "libera": "cap7",
+  "rotulo": "Olhar as conchas",
+  "caixa": [
+   1.2,
+   0.3,
+   0.5
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Conchas em fila",
+   "en": "Shells in a row"
+  },
+  "texto": {
+   "pt": "Alguém arrumou da menor para a maior. O vento já passou por aqui muitas noites, e elas continuam no lugar.\n\nNo fim da fila, um grampo de cabelo vermelho, de criança. Não tem ferrugem nenhuma. Parece que alguém cuida dele.",
+   "en": "Somebody lined them up, smallest to largest. The wind has been over this spot many nights, and they're still in place.\n\nAt the end of the row, a child's red hairpin. Not a speck of rust. As if someone looks after it."
+  },
+  "sobe": 0.0
+ },
+ {
+  "id": "marcas",
+  "modelo": "marcas",
+  "em": "CasaDaSirene",
+  "pos": [
+   2.648,
+   0.22,
+   0.0
+  ],
+  "rot": [
+   0,
+   90,
+   0
+  ],
+  "libera": "cap7",
+  "rotulo": "Olhar as marcas",
+  "caixa": [
+   0.6,
+   1.2,
+   0.4
+  ],
+  "raio": false,
+  "titulo": {
+   "pt": "Marcas na parede",
+   "en": "Marks on the wall"
+  },
+  "texto": {
+   "pt": "Quatro riscos fundos, de cima até o chão. São compridos demais para a mão de uma pessoa.\n\nSó existem embaixo da janela. Na porta não tem nenhum.\n\nNo pé da parede o limo não cresce. Está liso e gasto, como o lugar onde um cachorro dorme toda noite.",
+   "en": "Four deep gouges, top to bottom. Too long for a person's hand.\n\nThey're only under the window. There are none on the door.\n\nNo slime grows at the foot of the wall. It's worn smooth, like the spot where a dog sleeps every night."
+  },
+  "sobe": 0.0
+ },
+ {
+  "id": "garrafa",
+  "modelo": "garrafa",
+  "em": "",
+  "pos": [
+   32.0,
+   8.5,
+   -94.4
+  ],
+  "rot": [
+   0,
+   65,
+   0
+  ],
+  "libera": "casa_sirene_aberta",
+  "rotulo": "Ler o bilhete da garrafa",
+  "caixa": [
+   0.4,
+   0.25,
+   0.4
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Bilhete numa garrafa",
+   "en": "Note in a bottle"
+  },
+  "texto": {
+   "pt": "Querido Moço da Água,\nobrigada pelas conchas. Hoje você fez a voz da minha mãe e eu chorei, então essa não faz mais, tá? A do passarinho pode.\nO seu Pell fala que você é mau. Eu acho que você só não sabe brincar.\nSe você achar o meu pai, não briga com ele.\nJune\n\nP.S.: Pode ficar com o grampo.",
+   "en": "Dear Water Man,\nthank you for the shells. Today you did my mom's voice and I cried, so don't do that one anymore, okay? The bird one is fine.\nMister Pell says you're bad. I think you just don't know how to play.\nIf you find my dad, don't be mean to him.\nJune\n\nP.S. You can keep the hairpin."
+  },
+  "sobe": 0.0
+ },
+ {
+  "id": "luva",
+  "modelo": "luvinha",
+  "em": "",
+  "pos": [
+   -12.6,
+   4.0,
+   103.7
+  ],
+  "rot": [
+   0,
+   20,
+   0
+  ],
+  "libera": "chave_na_mao",
+  "rotulo": "Olhar a luva",
+  "caixa": [
+   0.4,
+   0.25,
+   0.4
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Uma luva vermelha",
+   "en": "A red mitten"
+  },
+  "texto": {
+   "pt": "De lã, de criança, só a da mão direita. O remendo no polegar é de linha de pesca.\n\nO punho está todo esticado. É assim que fica quando alguém segura com força e a mão escapa de dentro. Ou quando alguém puxa para se soltar.",
+   "en": "Wool, a child's, only the right hand. The thumb is mended with fishing line.\n\nThe cuff is stretched all out of shape. That's how it goes when someone holds on hard and the hand slips out. Or when someone pulls to get free."
+  },
+  "sobe": 0.0
+ },
+ {
+  "id": "depoimento",
+  "modelo": "papel",
+  "em": "Casa",
+  "pos": [
+   1.75,
+   1.1,
+   -1.35
+  ],
+  "rot": [
+   0,
+   -40,
+   0
+  ],
+  "libera": "chave_na_mao",
+  "rotulo": "Ler a cópia",
+  "caixa": [
+   0.4,
+   0.25,
+   0.4
+  ],
+  "raio": true,
+  "titulo": {
+   "pt": "Depoimento, 22 de outubro de 1985",
+   "en": "Statement, October 22, 1985"
+  },
+  "texto": {
+   "pt": "P: Onde estava a menina quando o senhor viu o navio?\nR: Comigo.\nP: E quando o navio viu o senhor?\n(O depoente não respondeu.)\nP: Quanto tempo passou entre uma coisa e outra?\nR: Eu levantei a lanterna.\nP: Não foi isso que eu perguntei, senhor Marrow.\n\nA borda está queimada. Alguém tirou do fogão a tempo.",
+   "en": "Q: Where was the girl when you saw the ship?\nA: With me.\nQ: And when the ship saw you?\n(Witness did not answer.)\nQ: How much time passed between the two?\nA: I held up the lantern.\nQ: That isn't what I asked, Mr. Marrow.\n\nThe edge is burnt. Somebody pulled it out of the stove in time."
+  },
+  "sobe": 0.0
+ }
+]

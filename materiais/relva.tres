@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/relva.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/mascara.png" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/mascara = ExtResource("1")
+shader_parameter/cor_base = Color(0.137, 0.149, 0.059, 1)
+shader_parameter/cor_ponta = Color(0.490, 0.478, 0.251, 1)
+shader_parameter/dobra = 0.35
+shader_parameter/raiz = 1.0

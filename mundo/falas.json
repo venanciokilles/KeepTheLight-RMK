@@ -1,0 +1,976 @@
+{
+"h1": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "Três anos levando suprimentos pra Carrow Rock. Nunca vi esse farol apagado.",
+"en": "Three years I've run supplies out to Carrow Rock. Never once seen it dark before."
+},
+"e1": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "E o Pell? O antigo faroleiro. Ninguém teve notícia dele?",
+"en": "And Pell? The old keeper. Nobody's heard from him?"
+},
+"h2": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "Nove dias sem nada. A Guarda Costeira acha que o rádio dele morreu. Arthur Pell deixaria a si mesmo morrer antes daquela lâmpada.",
+"en": "Not in nine days. Coast Guard figures his radio died. Arthur Pell would sooner let himself die than that lamp."
+},
+"h50": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "E o mais estranho é que, nas últimas semanas, ele tava até simpático no rádio. Dizia que a lâmpada tava em conserto. Perguntava da minha família. O Pell nunca perguntou nada pra ninguém.",
+"en": "Strangest part is, these last weeks he was almost friendly on the radio. Said the lamp was down for repairs. Asked after my family. Pell never asked anybody anything."
+},
+"h3": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "Marrow... Eu conheço esse nome. Você perdeu uma menina aqui. June, não era?",
+"en": "Marrow... I know that name. You lost a girl out here. June, wasn't it?"
+},
+"e19": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Acharam o barco. Foi só isso que acharam.",
+"en": "They found the boat. That's all they ever found."
+},
+"h6": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "Dois anos é muito tempo pra deixar uma luz acesa, filho.",
+"en": "Two years is a long time to leave a light on, son."
+},
+"h51": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "Ele perguntou de você, sabia? Na última vez que chamou. Pelo nome.",
+"en": "He asked about you, you know. Last time he called in. By name."
+},
+"e50": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Eu nunca falei com ele na vida.",
+"en": "I never spoke to the man in my life."
+},
+"e2": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Só cuida das pedras.",
+"en": "Just watch the rocks."
+},
+"h4": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "Eu volto na primeira luz. Não atraco aqui depois de escurecer. Ninguém atraca. Acende aquela lâmpada, faroleiro.",
+"en": "I'll be back at first light. I don't tie up here after dark. Nobody does. Get that lamp burning, Keeper."
+},
+"e51": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "A lanterna do barco. Não sei por que eu ainda guardo isso.",
+"en": "The lantern from the boat. I don't know why I still keep it."
+},
+"k1": {
+"quem": "JUNE",
+"fita": true,
+"pt": "Testando, testando. Aqui é a June Marrow. Eu tenho oito anos e três quartos, e esta fita é pro meu pai, pra quando ele estiver no barco. Pai, você esqueceu o sanduíche. Eu comi. Essas foram as notícias.",
+"en": "Testing, testing. This is June Marrow. I'm eight and three quarters, and this is a tape for my dad, for when he's out on the boat. Dad, you forgot your sandwich. I ate it. That's the news."
+},
+"k2": {
+"quem": "JUNE",
+"fita": true,
+"pt": "Tá, agora a parte do boa-noite, pra você não perder. Você diz: a luz tá acesa, Juninha. E eu digo: então eu não tenho medo. Agora fala você. ...Você falou?",
+"en": "Okay, now the goodnight part, so you don't miss it. You say, the light's on, Junebug. And I say, then I'm not scared. Now you say it. ...Did you say it?"
+},
+"e20": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "A luz tá acesa, Juninha.",
+"en": "The light's on, Junebug."
+},
+"n1": {
+"quem": "NORA",
+"fita": false,
+"pt": "Carrow Rock, aqui é a Estação do Porto. Nora Finch falando. Tem alguém aí?",
+"en": "Carrow Rock, this is Harbor Station. Nora Finch speaking. Is somebody there?"
+},
+"e3": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Ellis Marrow, faroleiro substituto. Estou na casa. Nenhum sinal do Pell. E também não tem energia.",
+"en": "Ellis Marrow, relief keeper. I'm at the cottage. There's no sign of Pell. No power, either."
+},
+"n2": {
+"quem": "NORA",
+"fita": false,
+"pt": "Ah, graças a Deus. É tão bom ouvir uma voz, Ellis. Tem um gerador no galpão, morro acima. O combustível está na casa de barcos. Põe ele pra funcionar... e aí a gente conversa sobre a lâmpada.",
+"en": "Oh, thank God. It's so good to hear a voice, Ellis. There's a generator in the shed, up the hill. You'll find fuel in the boathouse. Get it running... and then we'll talk about the lamp."
+},
+"p1": {
+"quem": "PELL",
+"fita": true,
+"pt": "Diário do faroleiro, 2 de outubro. Neblina de novo. Alguém cantava nas pedras esta noite. Maré baixa, duas da manhã. Joguei o facho em cima dela... e não havia ninguém ali. Só uma capa de chuva amarela, esticada na pedra. Como se esperasse alguém entrar nela.",
+"en": "Keeper's log, October 2nd. Fog again. Somebody was singing on the rocks tonight. Low tide, two in the morning. I put the beam on her... and there was nobody there. Just a yellow raincoat, laid out flat on the stone. Like it was waiting for someone to get in."
+},
+"e4": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Pela metade. Vai servir.",
+"en": "Half full. It'll do."
+},
+"e21": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Essa... essa é a lata da June. Estava no barco com a gente. Naquela noite.",
+"en": "That's... that's June's tin. It was in the boat with us. That night."
+},
+"k3": {
+"quem": "JUNE",
+"fita": true,
+"pt": "O papai dormiu na poltrona, então eu tenho que cochichar. Quando eu crescer, vou morar no farol, e ele pode ser meu assistente. Ele que sobe a escada. Tá. Essa é a minha música. Eu que inventei.",
+"en": "Dad's asleep in the chair, so I have to whisper. When I grow up I'm going to live in the lighthouse, and he can be my assistant. He has to do the stairs. Okay. This is my song. I made it up."
+},
+"k5": {
+"quem": "JUNE",
+"fita": true,
+"pt": "(June cantarola)",
+"en": "(June hums)"
+},
+"k4": {
+"quem": "JUNE",
+"fita": true,
+"pt": "Acabou. Ninguém mais conhece. Só eu e você, pai.",
+"en": "That's all of it. Nobody else knows it. Just me and you, Dad."
+},
+"j5": {
+"quem": "JUNE",
+"fita": false,
+"pt": "(uma criança cantarola, longe)",
+"en": "(a child hums, far off)"
+},
+"e5": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Isso aí. Boa garota.",
+"en": "There you go. Good girl."
+},
+"n3": {
+"quem": "NORA",
+"fita": false,
+"pt": "Eu consigo ver a sua... quer dizer, a estação mostra que a energia voltou. Muito bem, Ellis. Você deve estar exausto. A lâmpada pode esperar até de manhã, não pode? Entra. Descansa.",
+"en": "I can see your... I mean, the station shows your power's back. Well done, Ellis. You must be exhausted. The lamp can wait until morning, can't it? Go inside. Rest."
+},
+"e6": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Tem barcos lá fora, Nora. A lâmpada acende hoje.",
+"en": "There are boats out there, Nora. The lamp goes on tonight."
+},
+"n4": {
+"quem": "NORA",
+"fita": false,
+"pt": "...Claro. Claro que acende.",
+"en": "...Of course. Of course it does."
+},
+"k6": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Querido Senhor Farol. Meu pai pesca de noite, e eu não consigo dormir até a sua luz passar na minha janela. Eu conto elas. Por favor, nunca apague. Com amor, June Marrow. P.S.: Eu desenhei você. Você é o alto.",
+"en": "Dear Mister Lighthouse. My dad fishes at night, and I can't sleep until your light goes by my window. I count them. Please don't ever turn it off. Love, June Marrow. P.S. I drew you. You're the tall one."
+},
+"e22": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Ele guardou. Esse tempo todo... ele guardou.",
+"en": "He kept it. All this time... he kept it."
+},
+"p2": {
+"quem": "PELL",
+"fita": true,
+"pt": "Aquilo não gosta do facho. O trabalho é só esse, e ninguém te conta. A luz nunca foi pra mostrar aos navios onde está a rocha. É pra mostrar a ELE... que a gente ainda está acordado.",
+"en": "It doesn't like the beam. That's the whole job, and nobody tells you. The light was never there to show the ships where the rock is. It's there to show IT... that we're still awake."
+},
+"e7": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Vamos... vamos... Pronto. Aí está ela.",
+"en": "Come on... come on... There. There she is."
+},
+"e8": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Ei! EI! Nora... tem uma criança lá embaixo. Nas pedras.",
+"en": "Hey! HEY! Nora... there's a kid down there. On the rocks."
+},
+"n5": {
+"quem": "NORA",
+"fita": false,
+"pt": "Não tem mais ninguém nessa rocha, Ellis. O que ela estava vestindo?",
+"en": "There's no one else on that rock, Ellis. What was she wearing?"
+},
+"e9": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "...Eu não disse que era ela.",
+"en": "...I didn't say it was a she."
+},
+"e10": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Não... Isso é da June. É a capa da June.",
+"en": "No... This is June's. This is June's coat."
+},
+"e23": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Essa costura é minha. Eu mesmo preguei esse botão.",
+"en": "That's my stitching. I sewed that button on myself."
+},
+"e11": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Não, não, não. O gerador. Corre pro gerador.",
+"en": "No, no, no. The generator. Get to the generator."
+},
+"e18": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Fica longe do escuro. Fica com o facho.",
+"en": "Stay out of the dark. Stay with the beam."
+},
+"p3": {
+"quem": "PELL",
+"fita": true,
+"pt": "Ele aprende vozes. Tinha a da minha esposa em uma semana. No começo é sempre gentil. Pergunta coisas. Manda você descansar. Quer saber com quem anda falando nesse rádio? Vai olhar a antena.",
+"en": "It learns voices. It had my wife's inside a week. It's always kind, first. It asks you things. It tells you to rest. You want to know who you've been talking to on that radio? Go and look at the mast."
+},
+"e24": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Ele aprende o que ouve. Tem uma coisa daquela noite que eu nunca contei pra ninguém. Nem pra Guarda Costeira. Nem pra mãe dela. E não vou dizer em voz alta neste lugar.",
+"en": "It learns what it hears. There's one thing about that night I never told anybody. Not the Coast Guard. Not her mother. And I'm not saying it out loud in this place."
+},
+"n6": {
+"quem": "NORA",
+"fita": false,
+"pt": "Ellis, querido, não sobe até a antena. O vento está horrível. Volta pra casa. Apaga a lâmpada. Vamos só conversar.",
+"en": "Ellis, sweetheart, don't go up to the mast. The wind's dreadful. Come back to the cottage. Put the lamp out. Let's just talk."
+},
+"n10": {
+"quem": "NORA",
+"fita": false,
+"pt": "Ainda está aí, Ellis? Eu gosto quando você está aí.",
+"en": "Still there, Ellis? I like it when you're there."
+},
+"c3": {
+"quem": "???",
+"fita": false,
+"pt": "Descansa agora.",
+"en": "Rest now."
+},
+"e12": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "A antena caiu. Está caída há semanas. Nora... com quem eu estou falando?",
+"en": "The mast is down. It's been down for weeks. Nora... who am I talking to?"
+},
+"n7": {
+"quem": "NORA",
+"fita": false,
+"pt": "Com alguém que andava tão só, Ellis.",
+"en": "Someone who's been so lonely, Ellis."
+},
+"c1": {
+"quem": "???",
+"fita": false,
+"pt": "Tão... tão... só.",
+"en": "So... very... lonely."
+},
+"p50": {
+"quem": "PELL",
+"fita": true,
+"pt": "Três de outubro. Derrubei a antena. Cortei os cabos com o machado, um por um. Aí liguei o rádio, só pra ouvir o silêncio... e a Mary me deu boa noite.",
+"en": "October third. I brought the mast down. Took the axe to the cables, one by one. Then I switched the radio on, just to hear the quiet... and Mary told me goodnight."
+},
+"p6": {
+"quem": "PELL",
+"fita": true,
+"pt": "Faz dois anos. Na manhã depois que aquele barco afundou, eu achei uma menininha nas pedras. Respirando. Eu devia ter avisado. Mas a coisa da água queria ela de volta. Então botei ela na velha casa da sirene e tranquei a porta. Ela conta a luz pela janela. Deus me perdoe, ela ainda está contando. A chave está no meu casaco.",
+"en": "Two years ago, the morning after that boat went down, I found a little girl on the rocks. Breathing. I should have called it in. But the thing in the water wanted her back. So I put her in the old fog house, and I locked the door. She counts the light through the window. God forgive me, she's still counting. The key's in my coat."
+},
+"e47": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "O que você fez, Arthur? O que você fez?",
+"en": "What did you do, Arthur? What did you do?"
+},
+"j20": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Seu Pell? É a janta?",
+"en": "Mister Pell? Is it supper?"
+},
+"j21": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Não! Não aponta isso pra mim! Dói!",
+"en": "Don't! Don't shine it on me! It hurts!"
+},
+"e32": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Tá bom. Tá bom, apaguei. June... sou eu. É o papai.",
+"en": "Okay. Okay, it's off. June... it's me. It's Dad."
+},
+"j22": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Você não é ele. Você faz a voz dele. Você sempre faz a voz dele. E aí nunca é ele.",
+"en": "You're not him. You do his voice. You always do his voice. And then it's never him."
+},
+"j23": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Então fala. Fala o que você diz na hora de dormir.",
+"en": "Then say it. Say what you say at bedtime."
+},
+"j24": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Então eu não tenho medo. Pai? Papai!",
+"en": "Then I'm not scared. Dad? Daddy!"
+},
+"j25": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Eu contei as luzes, como sempre. Cheguei até mil. E aí eu achei que você tinha parado de procurar.",
+"en": "I counted the lights, like always. I got to a thousand. And then I thought you stopped looking."
+},
+"e34": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Eu nunca parei. Nem uma noite.",
+"en": "I never stopped. Not one night."
+},
+"e33": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Você não mudou. Dois anos, June. Você não mudou nada.",
+"en": "You haven't changed. Two years, June. You haven't changed at all."
+},
+"j30": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Eu sei. Eu ainda tenho oito e três quartos.",
+"en": "I know. I'm still eight and three quarters."
+},
+"j26": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Você achou a minha capa!",
+"en": "You found my coat!"
+},
+"j12": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Você soltou a minha mão, pai. Precisava levantar a lanterna, pro barco grande ver a gente. Eu vi a sua cara. Eu não tô brava. Eu nunca fiquei brava.",
+"en": "You let go of my hand, Dad. You had to hold the lantern up, so the big boat would see us. I saw your face. I'm not mad. I was never mad."
+},
+"e27": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Eu nunca contei isso pra ninguém. Eu nunca contei pra ninguém.",
+"en": "I never told anyone that. I never told anyone."
+},
+"j28": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Não solta dessa vez. Tá?",
+"en": "Don't let go this time. Okay?"
+},
+"e35": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Nunca mais.",
+"en": "Never again."
+},
+"j29": {
+"quem": "JUNE",
+"fita": false,
+"pt": "O seu Pell não era mau. Ele me trazia sopa. Só chorava muito.",
+"en": "Mister Pell wasn't mean. He brought me soup. He just cried a lot."
+},
+"j27": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Você recebeu a minha fita? Eu comi o seu sanduíche.",
+"en": "Did you get my tape? I ate your sandwich."
+},
+"e36": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Ainda tenho. Escuto toda noite.",
+"en": "I've still got it. I play it every night."
+},
+"j31": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Quando a gente chegar em casa, pode ter panqueca?",
+"en": "When we get home, can we have pancakes?"
+},
+"e37": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Quantas você quiser, Juninha.",
+"en": "As many as you want, Junebug."
+},
+"j50": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Eu falava de você pra ele, sabia? Pela janela. Toda noite. Achei que, se ele gostasse de você, ele ia deixar você vir.",
+"en": "I used to tell it about you, you know. Through the window. Every night. I thought if it liked you, it would let you come."
+},
+"j51": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Contei do barco também. Ele ficou muito bravo. Eu falei que não precisava.",
+"en": "I told it about the boat, too. It got so mad. I said it didn't have to."
+},
+"j34": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Pai... dói. A luz. Ela passa bem no meio de mim.",
+"en": "Dad... it hurts. The light. It goes right through me."
+},
+"n12": {
+"quem": "NORA",
+"fita": false,
+"pt": "Ellis? Quem é essa andando com você? Essa é minha.",
+"en": "Ellis? Who's that walking with you? That one's mine."
+},
+"n50": {
+"quem": "NORA",
+"fita": false,
+"pt": "Solta ela, querido.",
+"en": "Let go of her, sweetheart."
+},
+"c50": {
+"quem": "???",
+"fita": false,
+"pt": "Você já soltou... uma vez.",
+"en": "You've done it... before."
+},
+"j32": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Pai. Ele tá aqui. Corre. CORRE!",
+"en": "Dad. It's here. Run. RUN!"
+},
+"j33": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Não olha pra trás! Continua! Continua!",
+"en": "Don't look back! Keep going! Keep going!"
+},
+"j9": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Corre, pai! Ele tá vindo! Aqui em cima! Sobe!",
+"en": "Run, Dad! It's coming! Up here! Climb!"
+},
+"c2": {
+"quem": "???",
+"fita": false,
+"pt": "Volta pra dentro... querido.",
+"en": "Come back inside... sweetheart."
+},
+"p4": {
+"quem": "PELL",
+"fita": true,
+"pt": "Se você jogar a lâmpada na queima total, acho que ele morre. Acho que ele PODE morrer. Mas tinha a voz da Mary. Deus me perdoe, era igualzinho à Mary... e eu não consegui puxar a alavanca. Seja melhor do que eu.",
+"en": "If you throw the lamp to full burn, I think it dies. I think it CAN die. But it sounded like Mary. God forgive me, it sounded just like Mary... and I couldn't pull the lever. Be better than me."
+},
+"p5": {
+"quem": "PELL",
+"fita": true,
+"pt": "Tem mais uma coisa, e é a que não me deixa dormir. Ela me disse algo que só a Mary sabia. Nunca falei em rádio nenhum. Nunca falei pra viva alma. Então talvez ele não esteja só vestindo ela. Talvez ela ainda esteja lá dentro.",
+"en": "There's one more thing, and it's the thing that keeps me up. She told me something only Mary knew. I never said it on any radio. I never said it to a living soul. So maybe it isn't just wearing her. Maybe she's still in there."
+},
+"j35": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Eu preciso te contar uma coisa. E você não pode ficar triste.",
+"en": "I have to tell you something. And you can't be sad."
+},
+"j36": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Eu não saí da água. Você soltou a minha mão, e eu afundei, e era tão frio. E aí não era mais frio. Eu morri, pai. Eu tô morta esse tempo todo.",
+"en": "I didn't get out of the water. You let go of my hand, and I went down, and it was so cold. And then it wasn't cold anymore. I'm dead, Dad. I've been dead the whole time."
+},
+"e38": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Não. Não. Você está aqui. Eu estou segurando a sua mão.",
+"en": "No. No. You're here. I'm holding your hand."
+},
+"j37": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Ele me achou lá no fundo. Ele era sozinho, então ficou comigo. É só ele que me segura aqui. Quando ele parar... eu paro.",
+"en": "It found me at the bottom. It was lonely, so it kept me. It's the only thing holding me here. When it stops... I stop."
+},
+"j38": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Se você queimar ele, ele nunca mais machuca ninguém. Mas aí eu vou embora. E a gente não se vê mais. Nunca mais.",
+"en": "If you burn it, it can't hurt anybody ever again. But then I'm gone. And we don't get to see each other anymore. Not ever."
+},
+"j39": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Mas se você apagar a luz, ele deixa a gente ir. Nós dois. A gente podia ir pra bem longe, onde não tem mar. E ser só a gente.",
+"en": "But if you turn the light off, it'll let us go. Both of us. We could go really far away, where there's no ocean. And just be us."
+},
+"e39": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Isso é verdade?",
+"en": "Is that true?"
+},
+"j40": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Eu acho que sim. Eu quero que seja.",
+"en": "I think so. I want it to be."
+},
+"j41": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Ele tá subindo! Pai, você tem que escolher! Por favor!",
+"en": "It's climbing! Dad, you have to pick! Please!"
+},
+"c5": {
+"quem": "???",
+"fita": false,
+"pt": "Devolve... ela.",
+"en": "Give... her... back."
+},
+"j42": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Tudo bem, pai. O que você escolher. Tudo bem.",
+"en": "It's okay, Dad. Whatever you do. It's okay."
+},
+"j46": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Você não me pega! Você é muito velho!",
+"en": "You can't catch me! You're too old!"
+},
+"e40": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Vem cá, você! Te peguei! Te peguei!",
+"en": "Come here, you! I've got you! I've got you!"
+},
+"j47": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Mais alto, pai! Mais alto! Faz ela encostar no farol!",
+"en": "Higher, Dad! Higher! Make it touch the lighthouse!"
+},
+"j48": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Pai? Você sempre vai voltar?",
+"en": "Dad? Will you always come back?"
+},
+"e41": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Sempre. Eu sempre vou voltar.",
+"en": "Always. I'll always come back."
+},
+"j43": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Vai doer?",
+"en": "Will it hurt?"
+},
+"e42": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Não, meu amor. Não. É só fechar os olhos.",
+"en": "No, sweetheart. No. Just close your eyes."
+},
+"e28": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "A luz tá acesa, Juninha. A luz tá acesa.",
+"en": "The light's on, Junebug. The light's on."
+},
+"j17": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Então eu não tenho medo.",
+"en": "Then I'm not scared."
+},
+"j44": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Tchau, pai.",
+"en": "Bye, Dad."
+},
+"e43": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "June? ...June... Ah, meu Deus...",
+"en": "June? ...June... Oh, God..."
+},
+"e46": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Dois anos, e eu nunca parei de procurar. Porque enquanto eu estivesse procurando... você não tinha ido embora.",
+"en": "Two years, I kept looking. Because as long as I was looking... you weren't gone."
+},
+"e44": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Eu soltei você duas vezes. Uma no escuro. E uma na luz.",
+"en": "I let go of you twice. Once in the dark. And once in the light."
+},
+"e29": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Na maré baixa, em algumas noites, eu ainda ouço a música dela. Não desço até lá. Só deixo a luz acesa.",
+"en": "At low tide, some nights, I still hear her song. I don't go down there. I just leave the light on."
+},
+"e16": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Tá bom, Juninha. Tá bom. O papai já vai.",
+"en": "Okay, Junebug. Okay. Dad's coming."
+},
+"j4": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Obrigada, pai.",
+"en": "Thank you, Dad."
+},
+"j45": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Pai? É longe?",
+"en": "Dad? Is it far?"
+},
+"e45": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "É. É bem longe. Dorme, Juninha. Eu tô com você.",
+"en": "Yeah. It's really far. Go to sleep, Junebug. I've got you."
+},
+"e52": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Não era pro barco grande, June. Eu tava com medo. Eu soltei você pra me salvar.",
+"en": "It wasn't for the big boat, June. I was scared. I let go of you to save myself."
+},
+"j52": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Eu sei, pai. Eu vi a sua cara.",
+"en": "I know, Dad. I saw your face."
+},
+"e53": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Você cuidou dela quando eu não cuidei. Mas ela tá cansada. Solta ela... e fica comigo.",
+"en": "You looked after her when I didn't. But she's tired. Let her go... and keep me."
+},
+"c51": {
+"quem": "???",
+"fita": false,
+"pt": "...Você... solta. Sempre... solta.",
+"en": "...You... let go. Always... let go."
+},
+"e54": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Dessa vez, não.",
+"en": "Not this time."
+},
+"j53": {
+"quem": "JUNE",
+"fita": false,
+"pt": "Você falou que não ia soltar.",
+"en": "You said you wouldn't let go."
+},
+"e55": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "E não vou. Solta você, quando quiser.",
+"en": "And I won't. You let go, whenever you're ready."
+},
+"j54": {
+"quem": "JUNE",
+"fita": false,
+"pt": "A luz tá acesa, pai?",
+"en": "Is the light on, Dad?"
+},
+"e56": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Tá acesa, Juninha.",
+"en": "It's on, Junebug."
+},
+"h52": {
+"quem": "HARLAN",
+"fita": false,
+"pt": "Carrow Rock, é o Harlan. Tô aqui no cais. Marrow? Achou o que veio procurar?",
+"en": "Carrow Rock, it's Harlan. I'm down at the dock. Marrow? You find what you came for?"
+},
+"e57": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Achei. Tá tudo bem por aqui, Harlan. Não precisa mandar mais ninguém.",
+"en": "I did. All's well out here, Harlan. No need to send anyone else."
+},
+"e58": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "(Ellis cantarola a música da June)",
+"en": "(Ellis hums June's song)"
+},
+"r_mar": {
+"quem": "ELLIS",
+"pt": "Dois anos, e eu ainda não consigo olhar pra água.",
+"en": "Two years, and I still can't look at the water."
+},
+"r_frio": {
+"quem": "ELLIS",
+"pt": "Que frio, meu Deus.",
+"en": "God, it's cold."
+},
+"r_trancada": {
+"quem": "ELLIS",
+"pt": "Trancada.",
+"en": "Locked."
+},
+"r_prato": {
+"quem": "ELLIS",
+"pt": "Ele levantou no meio da janta.",
+"en": "He got up in the middle of dinner."
+},
+"r_fogo": {
+"quem": "ELLIS",
+"pt": "Um pouco de calor. Já ajuda.",
+"en": "A little warmth. That helps."
+},
+"r_trovao": {
+"quem": "ELLIS",
+"pt": "Essa foi perto.",
+"en": "That one was close."
+},
+"r_tempo": {
+"quem": "ELLIS",
+"pt": "Tá apertando.",
+"en": "It's getting worse."
+},
+"r_folego": {
+"quem": "ELLIS",
+"pt": "Só um minuto. Só um minuto.",
+"en": "Just a minute. Just a minute."
+},
+"r_apagou": {
+"quem": "ELLIS",
+"pt": "Não, não. Agora não.",
+"en": "No, no. Not now."
+},
+"r_energia": {
+"quem": "ELLIS",
+"pt": "Sem energia. Primeiro o gerador.",
+"en": "No power. Generator first."
+},
+"r_vazio": {
+"quem": "ELLIS",
+"pt": "Seco. Nem uma gota.",
+"en": "Dry. Not a drop."
+},
+"r_travada": {
+"quem": "ELLIS",
+"pt": "Travada.",
+"en": "Stuck."
+},
+"r_recibo": {
+"quem": "ELLIS",
+"pt": "Giz de cera. Pra que um homem sozinho quer giz de cera?",
+"en": "Crayons. What does a man alone want with crayons?"
+},
+"r_jornal": {
+"quem": "ELLIS",
+"pt": "Eles escreveram acidente. E eu deixei.",
+"en": "They wrote accident. And I let them."
+},
+"r_postal": {
+"quem": "ELLIS",
+"pt": "Três dias de trem até a água. Eu entendo, Arthur.",
+"en": "Three days by train to the water. I understand, Arthur."
+},
+"r_mala": {
+"quem": "ELLIS",
+"pt": "Ele ia embora. Já tinha até a passagem.",
+"en": "He was leaving. He even had the ticket."
+},
+"r_mary": {
+"quem": "ELLIS",
+"pt": "Deixa a luz acesa. Todo mundo pede a mesma coisa.",
+"en": "Leave the light on. Everybody asks for the same thing."
+},
+"r_cruz": {
+"quem": "ELLIS",
+"pt": "Não tem ninguém aí embaixo. Alguém só precisava de um lugar pra pedir desculpa.",
+"en": "There's nobody down there. Somebody just needed a place to say sorry."
+},
+"r_barquinho": {
+"quem": "ELLIS",
+"pt": "Eu fazia uns iguais a esse pra ela.",
+"en": "I used to make her ones just like this."
+},
+"r_faroleiros": {
+"quem": "ELLIS",
+"pt": "Nenhum deles se aposentou.",
+"en": "Not one of them retired."
+},
+"r_degraus": {
+"quem": "ELLIS",
+"pt": "E você subia isso todo dia, Arthur.",
+"en": "And you climbed this every day, Arthur."
+},
+"r_conchas": {
+"quem": "ELLIS",
+"pt": "Ela arrumava assim. Da menor pra maior.",
+"en": "She used to line them up like this. Smallest to biggest."
+},
+"r_marcas": {
+"quem": "ELLIS",
+"pt": "Só na janela. Na porta, não.",
+"en": "Only at the window. Not at the door."
+},
+"r_garrafa": {
+"quem": "ELLIS",
+"pt": "Ela dava bronca nele.",
+"en": "She used to scold it."
+},
+"r_luva": {
+"quem": "ELLIS",
+"pt": "A mão direita. Foi essa que eu segurei.",
+"en": "The right hand. That's the one I was holding."
+},
+"r_depoimento": {
+"quem": "ELLIS",
+"pt": "Eu não respondi. E eles não perguntaram de novo.",
+"en": "I didn't answer. And they didn't ask again."
+},
+"r_alguem": {
+"quem": "ELLIS",
+"pt": "Tem alguém aí?",
+"en": "Is somebody there?"
+},
+"r_pell": {
+"quem": "ELLIS",
+"pt": "Ah, Arthur.",
+"en": "Oh, Arthur."
+},
+"r_janelas": {
+"quem": "ELLIS",
+"pt": "Eu não deixei luz acesa aí.",
+"en": "I didn't leave a light on in there."
+},
+"r_so_frio": {
+"quem": "ELLIS",
+"pt": "É só o frio.",
+"en": "It's just the cold."
+},
+"r_segura": {
+"quem": "ELLIS",
+"pt": "Eu tô aqui. Segura firme.",
+"en": "I'm here. Hold tight."
+},
+"s_mao": {
+"quem": "JUNE",
+"pt": "Pai! A minha mão!",
+"en": "Dad! My hand!"
+},
+"s_devagar": {
+"quem": "JUNE",
+"pt": "Devagar, pai. A minha perna é mais curta.",
+"en": "Slow down, Dad. My legs are shorter."
+},
+"e60": {
+"quem": "ELLIS",
+"pt": "Veste. Ainda tá quente.",
+"en": "Put it on. It's still warm."
+},
+"j60": {
+"quem": "JUNE",
+"pt": "E você, pai?",
+"en": "What about you, Dad?"
+},
+"e61": {
+"quem": "ELLIS",
+"pt": "Eu tô bem.",
+"en": "I'm all right."
+},
+"j61": {
+"quem": "JUNE",
+"pt": "Tem cheiro de você.",
+"en": "It smells like you."
+},
+"s_neve": {
+"quem": "JUNE",
+"pt": "Olha, pai! Tá nevando de verdade!",
+"en": "Look, Dad! It's really snowing!"
+},
+"s_farol": {
+"quem": "JUNE",
+"pt": "É ele! É o Senhor Farol! Ele é mais alto do que eu desenhei.",
+"en": "It's him! It's Mister Lighthouse! He's taller than I drew him."
+},
+"s_gelada": {
+"quem": "JUNE",
+"pt": "A sua mão tá gelada. Você tá com medo?",
+"en": "Your hand is freezing. Are you scared?"
+},
+"s_luz": {
+"quem": "JUNE",
+"pt": "Aponta pra lá, pai! Pra lá!",
+"en": "Point it over there, Dad! Over there!"
+},
+"s_pedras": {
+"quem": "JUNE",
+"pt": "Você conhece essa música? É a nossa.",
+"en": "You know this song? It's ours."
+},
+"s_perto": {
+"quem": "JUNE",
+"pt": "Pai, ele tá chegando.",
+"en": "Dad, it's getting close."
+},
+"n_escada": {
+"quem": "NORA",
+"pt": "Devagar na escada, querido. Você está tão cansado.",
+"en": "Easy on the stairs, sweetheart. You're so tired."
+},
+"n_quieto": {
+"quem": "NORA",
+"pt": "Ellis? Você ficou quieto.",
+"en": "Ellis? You've gone quiet."
+},
+"c_june": {
+"quem": "???",
+"pt": "Ju... ni... nha.",
+"en": "June... bug."
+}
+}

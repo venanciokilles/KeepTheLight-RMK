@@ -1,0 +1,12 @@
+# o Godot refaz sozinho
+.godot/
+/android/
+*.tmp
+# exportações
+/exportado/
+*.pck
+# filmagens de conferência
+/videos/
+__pycache__/
+*.pyc
+*.blend1

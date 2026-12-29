@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/fio.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/fio_longo.png" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/fio_tex = ExtResource("1")
+shader_parameter/raiz = Color(0.255, 0.165, 0.105, 1)
+shader_parameter/ponta = Color(0.480, 0.330, 0.205, 1)
+shader_parameter/solto = 1.0

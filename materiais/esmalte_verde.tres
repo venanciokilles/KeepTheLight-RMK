@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/superficie.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/metal_cor.png" id="1"]
+[ext_resource type="Texture2D" path="res://texturas/metal_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://texturas/mascara.png" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/cor_tex = ExtResource("1")
+shader_parameter/normal_tex = ExtResource("2")
+shader_parameter/mascara = ExtResource("3")
+shader_parameter/escala = 1.6
+shader_parameter/tinta = Color(0.184, 0.478, 0.290, 1)
+shader_parameter/tinta_qtd = 0.84
+shader_parameter/tinta_rug = 0.22
+shader_parameter/absorve = 0.05
+shader_parameter/variacao = 0.2

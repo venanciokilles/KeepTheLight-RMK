@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/superficie.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/madeira_cor.png" id="1"]
+[ext_resource type="Texture2D" path="res://texturas/madeira_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://texturas/mascara.png" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/cor_tex = ExtResource("1")
+shader_parameter/normal_tex = ExtResource("2")
+shader_parameter/mascara = ExtResource("3")
+shader_parameter/matiz = Color(0.580, 0.549, 0.502, 1)
+shader_parameter/tinta = Color(0.486, 0.184, 0.141, 1)
+shader_parameter/tinta_qtd = 0.6
+shader_parameter/limo = 0.45
+shader_parameter/sal = 0.9
+shader_parameter/escorrido = 0.4

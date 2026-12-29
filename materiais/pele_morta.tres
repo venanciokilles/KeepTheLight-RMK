@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/superficie.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://texturas/pele_cor.png" id="1"]
+[ext_resource type="Texture2D" path="res://texturas/pele_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://texturas/mascara.png" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/cor_tex = ExtResource("1")
+shader_parameter/normal_tex = ExtResource("2")
+shader_parameter/mascara = ExtResource("3")
+shader_parameter/matiz = Color(0.467, 0.471, 0.435, 1)
+shader_parameter/escala = 4.0
+shader_parameter/relevo = 1.3
+shader_parameter/molha = 0.4
+shader_parameter/especular = 0.25
+shader_parameter/rug_mult = 1.4
+shader_parameter/variacao = 0.5
+shader_parameter/neve_topo = 0.7
+shader_parameter/local = 1.6
+shader_parameter/limo = 0.0
+shader_parameter/sal = 0.0
+shader_parameter/absorve = 0.1
