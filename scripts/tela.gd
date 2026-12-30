@@ -89,7 +89,7 @@ func frase(texto: String, seg := 4.0, tam := 34) -> void:
 	_fim.add_theme_font_size_override("font_size", tam); _fim.text = texto; var w := create_tween(); w.tween_property(_fim, "modulate:a", 1.0, 1.1); w.tween_interval(seg / Voz.ritmo); w.tween_property(_fim, "modulate:a", 0.0, 1.1); await w.finished
 
 ## Título e créditos, devagar, sobre o preto.
-const CREDITOS := ["Um jogo sobre luto", "Vozes sintetizadas com ElevenLabs", "Feito com Godot e Blender", "Obrigado por jogar"]
+const CREDITOS := ["Um jogo sobre luto", "Vozes criadas com ElevenLabs e Qwen3-TTS", "Feito com Godot e Blender", "Obrigado por jogar"]
 func creditos() -> void:
 	var r := Voz.ritmo; _titulo.text = "KEEP THE LIGHT"; _sub.text = ""; var w := create_tween(); w.tween_property(_titulo, "modulate:a", 1.0, 2.0 / r); w.tween_interval(3.0 / r); w.tween_property(_titulo, "modulate:a", 0.0, 1.6 / r); await w.finished
 	for c: String in CREDITOS: await frase(c, 2.4, 26)

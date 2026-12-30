@@ -3,7 +3,7 @@ extends Node
 
 signal legenda(quem: String, texto: String)
 
-const DB := {"ELLIS": -2.0, "NORA": -1.0, "HARLAN": 0.0, "PELL": 0.0, "JUNE": 0.0, "???": 1.0}
+const DB := {"ELLIS": -2.0, "NORA": 1.5, "HARLAN": 0.0, "PELL": 0.0, "JUNE": 0.0, "???": 1.0}
 var falas := {}
 var falando := "" ## código da fala que está no ar
 var fita := false ## uma fita está rodando: as outras falas esperam por ela

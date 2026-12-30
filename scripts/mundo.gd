@@ -255,7 +255,7 @@ func _farol() -> void:
 	clima.abrigo(farol, Vector3(4.6, 3.6, 4.6), Vector3(0, 24.4, 0), "farol", Color(0.36, 0.34, 0.30), 0.10)
 
 func _historia() -> void:
-	capa = nomeados.Capa; figura = load("res://modelos/figura.glb").instantiate(); add_child(figura); figura.position = capa.position + Vector3(0, -0.239, 0); figura.rotation_degrees.y = 95
+	capa = nomeados.Capa; figura = load("res://modelos/figura.glb").instantiate(); add_child(figura); figura.position = capa.position + Vector3(0, -0.36, 0); figura.rotation_degrees.y = 95
 	# luz só dela: de longe, a capa molhada devolve o facho e se separa da areia
 	for g: GeometryInstance3D in figura.find_children("*", "GeometryInstance3D", true, false): g.layers |= 1 << 9
 	brilho_figura = OmniLight3D.new(); figura.add_child(brilho_figura); brilho_figura.light_cull_mask = 1 << 9; brilho_figura.position = Vector3(2.2, 2.6, 0.6); brilho_figura.top_level = false; brilho_figura.omni_range = 6.0; brilho_figura.light_color = Color(1.0, 0.95, 0.72); brilho_figura.light_volumetric_fog_energy = 0.0; brilho_figura.light_energy = 0.0

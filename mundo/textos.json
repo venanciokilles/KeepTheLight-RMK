@@ -35,7 +35,6 @@
  "Entre devagar": "Go in slowly",
  "Este jogo fala de luto e da morte de uma criança.": "This game deals with grief and the death of a child.",
  "Feito com Godot e Blender": "Made with Godot and Blender",
- "Há uma fita na bancada do galpão": "There is a tape on the shed workbench",
  "JUNE (carta)": "JUNE (letter)",
  "JUNE (fita)": "JUNE (tape)",
  "LARGAR A LANTERNA": "PUT DOWN THE LANTERN",
@@ -51,7 +50,6 @@
  "Opções": "Options",
  "O que você encontrou": "What you found",
  "O tanque está seco.": "The tank is dry.",
- "Ouça a última fita do Pell, ao lado da alavanca": "Play Pell's last tape, beside the lever",
  "Ouça o gravador no colo do Pell": "Play the recorder in Pell's lap",
  "Ouvir a fita": "Play the tape",
  "Ouvir a fita de novo": "Play the tape again",
@@ -89,7 +87,7 @@
  "Voltar ao menu": "Back to menu",
  "Voltar para a ilha": "Back to the island",
  "Volume": "Volume",
- "Vozes sintetizadas com ElevenLabs": "Voices synthesized with ElevenLabs",
+ "Vozes criadas com ElevenLabs e Qwen3-TTS": "Voices created with ElevenLabs and Qwen3-TTS",
  "WASD anda   Shift corre   F acende e apaga   E interage": "WASD walk   Shift run   F light on and off   E interact",
  "WASD anda   Shift corre   F acende e apaga   Q troca a luz   E interage": "WASD walk   Shift run   F light on and off   Q swap light   E interact",
  "ligado": "on",
@@ -129,5 +127,10 @@
  "Ela pediu para deixar apagada.": "She asked you to keep it off.",
  "Mesmo? A noite volta ao último ponto guardado": "Really? The night goes back to the last saved point",
  "Mesmo? A noite guardada se perde": "Really? The saved night will be lost",
- "Fique com a June": "Stay with June"
+ "Fique com a June": "Stay with June",
+ "Alguma coisa caiu na bancada do galpão": "Something fell on the shed workbench",
+ "Ponha as pilhas do rádio no gravador do Pell, ao lado da alavanca": "Put the radio's batteries in Pell's recorder, beside the lever",
+ "Pôr as pilhas do rádio": "Put in the radio's batteries",
+ "Ouça a última fita do Pell": "Play Pell's last tape",
+ "As pilhas acabaram.": "The batteries are dead."
 }

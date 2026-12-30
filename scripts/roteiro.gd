@@ -6,7 +6,8 @@ const LUGAR := {2: [Vector3(0.2, 1.80, 138.0), 0.0], 3: [Vector3(0.2, 1.80, 135.
 
 func comecar(n: int) -> void:
 	preparar(n); if LUGAR.has(n): colocar(LUGAR[n][0], LUGAR[n][1])
-	prende = false; mundo.achados.achou.connect(_achou); _da_mesa = n >= 4; add_child(Reacoes.new()); _noite(n)
+	prende = false; mundo.achados.achou.connect(_achou); _da_mesa = n >= 4; add_child(Reacoes.new()); if n < 12: fita_muda()
+	_noite(n)
 
 func _noite(n: int) -> void:
 	for c in range(n, 13):

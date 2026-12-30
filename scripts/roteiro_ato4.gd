@@ -21,12 +21,14 @@ func cena_12() -> void:
 	await _escolher(u); await _acaba()
 
 func _fita_e_verdade(u: June) -> void:
-	u.modo = June.VAI; u.rapidez = 1.1; u.destino = _na_torre(JUNTO_DA_LENTE); u.cara = {"medo": 0.35, "dor": 0.0, "sorriso": 0.0}; objetivo("Ouça a última fita do Pell, ao lado da alavanca")
-	var g := gravador(mundo.farol, Vector3(-0.42, 23.35, -2.22), 78.0, ["p4", "p5"], &"fita_final", Callable(), true); _trovoes()
+	u.modo = June.VAI; u.rapidez = 1.1; u.destino = _na_torre(JUNTO_DA_LENTE); u.cara = {"medo": 0.35, "dor": 0.0, "sorriso": 0.0}; objetivo("Ponha as pilhas do rádio no gravador do Pell, ao lado da alavanca")
+	for x in _muda: if is_instance_valid(x): x.queue_free()
+	_muda.clear(); var g := gravador(mundo.farol, FITA_DO_ALTO, 78.0, ["p4", "p5"], &"fita_final", Callable(), true); _trovoes(); var tg: Interagivel = g.get_child(-1); tg.collision_layer = 0
+	var ip := toque(g, Vector3(0, 0.05, 0), Vector3(0.26, 0.16, 0.34), "Pôr as pilhas do rádio", Callable(), 1.2); ip.atras_nao = true; await ip.usado; ip.queue_free(); Voz.som("alca_2", g, -4.0, 3.0); Voz.som("radio_estatica", radio, -22.0, 1.0); await seg(0.5); tg.collision_layer = 2; objetivo("Ouça a última fita do Pell"); tg.usar()
 	await marco(&"fita_final"); objetivo(""); u.olhar = null; u.modo = June.PARADA; await seg(1.8)
 	Voz.musica("musica_despedida", -20.0, 6.0); u.olhar = func() -> Vector3: return jg.camera.global_position
 	encara_solto(u.cabeca, 1.9); await conversa(["j35", 1.4]); await _chega_perto(u); u.cara.dor = 0.25; await conversa(["j36", 1.8]); u.da_mao = true; jg.segurando_mao = 1.0; jg.limite_vel = 0.0
-	await conversa(["e38", 1.2, "j37", 1.6, "j38", 2.0]); u.cara.dor = 0.1; u.cara.sorriso = 0.25; await conversa(["j39", 1.4, "e39", 1.0]); u.cara.sorriso = 0.0; u.cara.dor = 0.35; await conversa(["j40", 2.2]); if is_instance_valid(g): g.get_child(-1).queue_free()
+	await conversa(["e38", 1.2, "j37", 1.6, "j38", 2.0]); u.cara.dor = 0.1; u.cara.sorriso = 0.25; await conversa(["j39", 1.4, "e39", 1.0]); u.cara.sorriso = 0.0; u.cara.dor = 0.35; await conversa(["j40", 2.2]); if is_instance_valid(g) and is_instance_valid(tg): tg.queue_free()
 
 ## Lá em cima não se deixa a June sozinha: a escada só volta a servir quando a noite acabar.
 var _grade: StaticBody3D
@@ -101,7 +103,8 @@ func _lembrar() -> void:
 	var antes := [Ilha.tempestade, jg.global_position, jg.rotation.y, jg.camera.rotation.x]; await tela.escurecer(1.0, 0.7); Voz.calar_mundo(0.94, 0.5); june.visible = false; Ilha.tempestade = 0.0; Ilha.tempestade_alvo = 0.0; Ilha.perigo = 0.0; bicho.visible = false; bicho.modo = Criatura.PARADA; clima.mudar_hora("verao"); mundo.farol.ligar(false); mundo.farol.forca = 0.0; var tinha := jg.lanterna_ligada; jg.lanterna_ligada = false; jg._chama = 0.0 # era dia: nem lampião, nem poste aceso
 	for q: Dictionary in mundo.postes: q.alvo = 0.0; q.ligado = 0.0
 	Voz.musica("musica_caixinha", -13.0, 1.5); var ver: Variant = Voz.laco("verao", null, -14.0)
-	# 12 de julho: o pega-pega
+	# 12 de julho: o pega-pega, no quintal de casa. É outro lugar: nem farol, nem casa do faroleiro à vista
+	var longe_daqui: Array[Node3D] = [mundo.farol, mundo.nomeados.Farol, mundo.nomeados.Casa, mundo.nomeados.Galpao]; for x in longe_daqui: x.visible = false
 	var m := _memoria("12 JUL 1985", _chao(9.5, 74.0), 0.4); var pts := [Vector2(12.0, 72.0), Vector2(15.0, 73.5), Vector2(16.5, 76.5), Vector2(14.0, 79.0), Vector2(10.8, 78.4), Vector2(9.8, 75.6), Vector2(12.4, 74.2)]
 	var op := Node3D.new(); add_child(op); op.global_position = _chao(7.2, 77.4) + Vector3(0, 1.45, 0); var c := entrar_em_cena(op, Vector3.ZERO, 0.0, 58.0); c.limite = Vector2(0.1, 0.06); c.treme = 0.016; m.modo = June.VAI; m.rapidez = 2.9; m.destino = _chao(pts[0].x, pts[0].y); m.olhar = (func() -> Vector3: return op.global_position); _segue_ela(op, c, m, 2.15)
 	await quadro(); tela.escurecer(0.0, 0.5); Voz.falar("j46"); var i := 0; var t := 0.0
@@ -110,9 +113,12 @@ func _lembrar() -> void:
 		if Vector2(m.global_position.x - q.x, m.global_position.z - q.y).length() < 0.6: i += 1; if i < pts.size(): m.destino = _chao(pts[i].x, pts[i].y)
 	m.modo = June.PARADA; _perto_dela = 0.72; await ate(func() -> bool: return Voz.livre()); await conversa(["e40", 0.3]); tela.preto = 1.0; await seg(0.35)
 	# 18 de agosto: a pipa
-	var ch := _chao(12.0, 7.5); m = _memoria("18 AGO 1985", ch, 2.75); m.pipa = 1.0; var pi := por("pipa", self, Vector3.ZERO); var linha := MeshInstance3D.new(); add_child(linha); linha.mesh = CylinderMesh.new(); (linha.mesh as CylinderMesh).top_radius = 0.006; (linha.mesh as CylinderMesh).bottom_radius = 0.006; (linha.mesh as CylinderMesh).height = 1.0; var ml := StandardMaterial3D.new(); ml.albedo_color = Color(0.9, 0.88, 0.8); linha.material_override = ml
-	pi.scale = Vector3.ONE * 2.4; var lp := OmniLight3D.new(); pi.add_child(lp); lp.position = Vector3(0.1, -0.3, -1.1); lp.light_color = Color(1.0, 0.96, 0.88); lp.light_energy = 1.1; lp.omni_range = 5.0; lp.light_volumetric_fog_energy = 0.0; _empina(pi, linha, m); m.olhar = func() -> Vector3: return pi.global_position if fposmod(Ilha.tempo, 4.0) > 1.1 else op.global_position
-	op.global_position = ch + Vector3(1.6, 1.15, 3.1); _alvo_vista = m.cabeca() + Vector3(-0.4, 0.5, 0); _segue_pts(op, c); await quadro(); tela.escurecer(0.0, 0.4); var sobe := create_tween(); sobe.tween_property(self, "_alvo_vista", mundo.farol.global_position + Vector3(5.2, 13.0, 6.0), 3.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_delay(1.1); await conversa(["j47", 2.0]); sobe.kill(); tela.preto = 1.0; m.olhar = null; pi.queue_free(); linha.queue_free(); await seg(0.35)
+	# no trapiche de casa, no continente: o farol é só um risco no horizonte, e a pipa "encosta" nele porque está mais perto
+	for x in longe_daqui: x.visible = true
+	var tr := por("cais", self, Vector3(-26.0, (mundo.nomeados.Cais as Node3D).position.y, 262.0)); await get_tree().physics_frame; await get_tree().physics_frame; var ch := tr.global_position + Vector3(0.15, 3.0, 9.0); var rq := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(ch, ch - Vector3(0, 5, 0), 1)); if rq: ch = rq.position
+	m = _memoria("18 AGO 1985", ch, 2.75); m.na_escada = true; m.pipa = 1.0; var pi := por("pipa", self, Vector3.ZERO); var linha := MeshInstance3D.new(); add_child(linha); linha.mesh = CylinderMesh.new(); (linha.mesh as CylinderMesh).top_radius = 0.006; (linha.mesh as CylinderMesh).bottom_radius = 0.006; (linha.mesh as CylinderMesh).height = 1.0; var ml := StandardMaterial3D.new(); ml.albedo_color = Color(0.9, 0.88, 0.8); linha.material_override = ml
+	pi.scale = Vector3.ONE * 1.9; var lp := OmniLight3D.new(); pi.add_child(lp); lp.position = Vector3(0.1, -0.3, -1.1); lp.light_color = Color(1.0, 0.96, 0.88); lp.light_energy = 1.1; lp.omni_range = 5.0; lp.light_volumetric_fog_energy = 0.0; _empina(pi, linha, m, op); m.olhar = func() -> Vector3: return pi.global_position if fposmod(Ilha.tempo, 4.0) > 1.1 else op.global_position
+	op.global_position = ch + Vector3(1.1, 1.20, 3.4); _alvo_vista = m.cabeca() + Vector3(0.3, 0.35, 0); _segue_pts(op, c); await quadro(); tela.escurecer(0.0, 0.4); var sobe := create_tween(); sobe.tween_property(self, "_alvo_vista", op.global_position + (mundo.farol.global_position + Vector3(0, 26.0, 0) - op.global_position).normalized() * 12.0 + Vector3(-0.5, 0.2, 0), 3.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_delay(1.1); await conversa(["j47", 2.0]); sobe.kill(); tela.preto = 1.0; m.olhar = null; pi.queue_free(); linha.queue_free(); tr.queue_free(); await seg(0.35)
 	# 5 de outubro: a hora de dormir
 	Voz.some(ver, 0.6); clima.mudar_hora("noite"); var casa: Node3D = mundo.nomeados.Casa; var cama := casa.to_global(Vector3(-3.0, 0.95, -1.75)); m = _memoria("5 OUT 1985", cama, casa.rotation.y + 0.9); m.modo = June.JOELHOS; m.joelhos = 1.0; m.cara.sorriso = 0.75; m.olhar = func() -> Vector3: return op.global_position
 	var lu := OmniLight3D.new(); casa.add_child(lu); _lixo.append(lu); lu.position = Vector3(-2.0, 1.75, -0.7); lu.light_color = Color(1.0, 0.80, 0.56); lu.light_energy = 1.25; lu.omni_range = 5.5; lu.shadow_enabled = true; op.global_position = casa.to_global(Vector3(-2.36, 1.62, -1.02)); _alvo_vista = m.global_position + Vector3(0, 0.55, 0); c.treme = 0.004; await quadro(); await quadro(); _alvo_vista = m.cabeca() - Vector3(0, 0.05, 0); c.fov = 44.0; tela.escurecer(0.0, 0.6)
@@ -132,9 +138,10 @@ func _segue_pts(op: Node3D, c: CenaCamera) -> void:
 	var pula := true
 	while is_instance_valid(op) and is_instance_valid(c):
 		var o := _alvo_vista - op.global_position; var k := 1.0 if pula or tela.preto > 0.98 else 1.0 - exp(-get_process_delta_time() * 4.0); pula = false; c.frente = lerp_angle(c.frente, atan2(-o.x, -o.z), k); c.inclina = lerpf(c.inclina, atan2(o.y, Vector2(o.x, o.z).length()), k); await quadro()
-func _empina(pi: Node3D, linha: MeshInstance3D, m: June) -> void:
+func _empina(pi: Node3D, linha: MeshInstance3D, m: June, op: Node3D) -> void:
+	var nasce := Ilha.tempo
 	while is_instance_valid(pi) and is_instance_valid(m):
-		var t := Ilha.tempo; pi.global_position = mundo.farol.global_position + Vector3(7.4 + sin(t * 0.7) * 1.1, 12.6 + sin(t * 1.1) * 0.7, 7.4 + cos(t * 0.5) * 0.8); var a := m.corpo.onde("mao.D"); var d := pi.global_position + Vector3(0, 0.1, 0) - a; pi.look_at(op_de(m), Vector3.UP); pi.rotate_object_local(Vector3.BACK, sin(t * 1.7) * 0.28); pi.rotate_object_local(Vector3.RIGHT, 0.35)
+		var t := Ilha.tempo; var topo := mundo.farol.global_position + Vector3(0, 25.0, 0) - op.global_position; pi.global_position = op.global_position + topo.normalized() * 17.0 + Vector3(sin(t * 0.7) * 0.5 + 0.5, sin(t * 1.1) * 0.3 - 2.0 * smoothstep(4.5, 0.5, t - nasce), 0); var a := m.corpo.onde("mao.D"); var d := pi.global_position + Vector3(0, 0.1, 0) - a; pi.look_at(op_de(m), Vector3.UP); pi.rotate_object_local(Vector3.BACK, sin(t * 1.7) * 0.28); pi.rotate_object_local(Vector3.RIGHT, 0.35)
 		linha.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, d.normalized())).scaled_local(Vector3(1, d.length(), 1)), a + d * 0.5); await quadro()
 func op_de(m: June) -> Vector3: return m.global_position + Vector3(0, 1.0, 0)
 

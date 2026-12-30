@@ -101,9 +101,9 @@ func _cacada(b: Criatura, no_alto: bool) -> void:
 func cena_8() -> void:
 	var g: Node3D = mundo.nomeados.Galpao; var solto := not mundo.galpao_fechado
 	if j.volta_em != "antena":
-		objetivo("Há uma fita na bancada do galpão"); gravador(g, Vector3(-0.50, 1.05, -1.62), 188.0, ["p3"], &"fita_galpao_ouvida"); await marco(&"fita_galpao_ouvida"); em_cena = true; await seg(1.0); await conversa(["e24"]); _nora_pede()
+		await _cai_da_prateleira(g); objetivo("Alguma coisa caiu na bancada do galpão"); await marco(&"fita_galpao_ouvida"); em_cena = true; await seg(1.0); await conversa(["e24"]); _nora_pede()
 	else: solto = true
-	j.volta_em = "antena"; objetivo("Vá até a antena, no leste. Fique perto da luz")
+	j.volta_em = "antena"; objetivo("Vá até a antena, no leste. Fique perto da luz"); _senta_pell(mundo.nomeados.Antena)
 	if not solto: var i := toque(g, Vector3(0, 1.1, 2.24), Vector3(2.4, 2.0, 0.3), "Abrir as portas", Callable(), 0.7); await i.usado; i.queue_free(); Voz.som("porta", g, 0.0, 5.0); mundo.portas_galpao(true, 1.4)
 	else: mundo.portas_galpao(true, 0.05)
 	Voz.musica("musica_tensao", -17.0, 8.0); await ate(func() -> bool: return longe(g.global_position) > 17.0); Ilha.tempestade_alvo = 0.60
@@ -115,6 +115,12 @@ func cena_8() -> void:
 		elif dito == 1 and x > 46.0: dito = 2; Ilha.abalar_rede(0.9); Voz.som("trovao_perto", null, -4.0); jg.tremer(0.5); _atravessa(b) # um tranco na rede: os postes somem e voltam, e ela passa na frente
 		elif dito == 2 and x > 58.0 and Voz.livre(): dito = 3; Voz.falar("c3", b, 6.0)
 	b.modo = Criatura.RECUA; b.destino = jg.global_position + (b.global_position - jg.global_position).normalized() * 70.0; j.volta_em = ""; Voz.musica("", -8.0, 6.0)
+
+## Estava em cima da prateleira, onde ninguém olha. A pancada das portas derrubou.
+func _cai_da_prateleira(g: Node3D) -> void:
+	var n := gravador(g, Vector3(-0.50, 1.05, -1.62), 188.0, ["p3"], &"fita_galpao_ouvida"); var fim := n.transform; var t: Interagivel = n.get_child(-1); var camada := t.collision_layer; t.collision_layer = 0
+	n.position = fim.origin + Vector3(0.05, 0.95, -0.05); n.rotation.x += 0.5; var w := create_tween(); w.tween_property(n, "position", fim.origin, 0.42 / Voz.ritmo).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); w.parallel().tween_property(n, "rotation", fim.basis.get_euler() + Vector3(0, 0, 0.35), 0.42 / Voz.ritmo); await w.finished
+	Voz.som("lata", n, 1.0, 5.0, 0.8); Voz.som("porta_bate", n, -14.0, 5.0, 1.6); w = create_tween(); w.tween_property(n, "position", fim.origin + Vector3(0, 0.05, 0.02), 0.08 / Voz.ritmo); w.tween_property(n, "transform", fim, 0.12 / Voz.ritmo); await w.finished; t.collision_layer = camada; await seg(0.5)
 
 ## Ela chama no rádio enquanto ele já vai abrindo a porta.
 func _nora_pede() -> void: em_cena = true; await seg(1.8); await chamada(["n6"]); em_cena = false
@@ -129,8 +135,12 @@ func _atras(d: float) -> Vector3: var f := -jg.global_basis.z; return jg.global_
 
 # ------------------------------------------------------------------ 9. a antena
 var pell: Corpo
+var _no_colo := Vector3.ZERO
+var _fita_do_pell: Node3D
 func cena_9() -> void:
-	var a: Node3D = mundo.nomeados.Antena; _senta_pell(a); por("machado", a, Vector3(1.35, 0.20, 1.55), Vector3(0, 40, 0), true)
+	var a: Node3D = mundo.nomeados.Antena; if not is_instance_valid(pell): _senta_pell(a)
+	if not is_instance_valid(_fita_do_pell): _fita_do_pell = gravador(pell, _no_colo, 170.0, ["p50", "p6"], &"fita_pell", Callable(), false)
+	por("machado", a, Vector3(1.35, 0.20, 1.55), Vector3(0, 40, 0), true)
 	if j.volta_em == "chave": Ilha.marcar(&"fita_pell"); await _chave_do_pell(); return
 	if Ilha.objetivo == "": objetivo("Vá até a antena, no leste. Fique perto da luz")
 	await ate(func() -> bool: return longe(a.global_position) < 11.0 and olhando(a.global_position + Vector3(0, 0.6, 0), 0.8)); em_cena = true; objetivo(""); await conversa(["e12", 1.6]); chiado(true); await seg(0.8); await conversa(["n7"]); await seg(0.4); chiado(false); Voz.calar_mundo(0.85, 0.5); await seg(1.8)
@@ -151,4 +161,4 @@ func _senta_pell(a: Node3D) -> void:
 	c.mao_para("E", Vector3(-0.5, -0.35, 0.8), Vector3(0, -1, -0.2)); c.mao_para("D", Vector3(-0.3, -0.1, 0.9), Vector3(0.4, 0.9, 0)); c.forma("pisca", 0.92); c.forma("fala", 0.18); c.aplicar()
 	for g in c.malhas: for s in g.get_surface_override_material_count():
 		var m := g.get_active_material(s); if m is ShaderMaterial and (m as ShaderMaterial).get_shader_parameter("carne") != null: var n: ShaderMaterial = m.duplicate(); n.set_shader_parameter("matiz", Color(0.62, 0.70, 0.76)); n.set_shader_parameter("corado", 0.0); n.set_shader_parameter("carne", 0.0); n.set_shader_parameter("neve_topo", 0.85); g.set_surface_override_material(s, n)
-	gravador(c, Vector3(0.05, chao + 0.27, 0.20), 170.0, ["p50", "p6"], &"fita_pell", Callable(), false)
+	_no_colo = Vector3(0.05, chao + 0.27, 0.20)

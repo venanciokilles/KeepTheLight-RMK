@@ -39,7 +39,7 @@ func conversa(l: Array, onde: Node3D = null) -> void:
 		if x is String: await ate(func() -> bool: return not tela.lendo); await Voz.falar(x, onde); await seg(0.35 * calma)
 		else: await seg(float(x) * calma)
 var _chia: Node ## a estática que está no ar: some quando ele solta o botão
-func chiado(liga: bool, db := -15.0, onde: Node3D = radio) -> void:
+func chiado(liga: bool, db := -21.0, onde: Node3D = radio) -> void:
 	Voz.some(_chia, 0.12); _chia = null
 	if liga: _chia = Voz.som("radio_chiado", onde, db, 2.0)
 	else: Voz.som("fita_desliga", onde, db - 4.0, 2.0)

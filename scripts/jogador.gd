@@ -112,8 +112,26 @@ var sem_casaco := false:
 func blusa(e: Node3D, sim := true) -> void:
 	for m: MeshInstance3D in e.find_children("*", "MeshInstance3D", true, false):
 		if not m.has_meta("veio"): m.set_meta("veio", m.transform)
-		m.material_override = load("res://materiais/mao_blusa.tres") if sim else null; var a := MANGA.normalized(); var f := 0.84 if sim else 1.0; var g := 1.0 - f
+		m.material_override = a_frente(load("res://materiais/mao_blusa.tres")) if sim else null; var a := MANGA.normalized(); var f := 0.84 if sim else 1.0; var g := 1.0 - f
 		m.transform = (Transform3D(Basis(Vector3(f + g * a.x * a.x, g * a.x * a.y, g * a.x * a.z), Vector3(g * a.x * a.y, f + g * a.y * a.y, g * a.y * a.z), Vector3(g * a.x * a.z, g * a.y * a.z, f + g * a.z * a.z)), Vector3.ZERO) if m.get_parent() == e else Transform3D()) * (m.get_meta("veio") as Transform3D)
+## Braço, mão e lampião são desenhados à frente do cenário: encostado na parede, nada deles entra nela.
+static var _da_frente := {}
+static func a_frente(m: Material) -> Material:
+	if not m is ShaderMaterial: return m
+	if _da_frente.has(m): return _da_frente[m]
+	var sh: Shader = (m as ShaderMaterial).shader
+	if not _da_frente.has(sh):
+		var c := sh.code; var i := c.find("void vertex()"); var f := c.find("{", i); var ab := 1
+		while ab > 0: f += 1; ab += int(c[f] == "{") - int(c[f] == "}") # o fecho do vertex
+		var novo := Shader.new(); novo.code = c.substr(0, i) + "instance uniform float a_frente : instance_index(5) = 1.0;\n" + c.substr(i, f - i) + "\n\tvec4 pc = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0); pc.z = mix(pc.z, 0.5 * (pc.z + pc.w), a_frente); POSITION = pc;\n" + c.substr(f); _da_frente[sh] = novo
+	var n: ShaderMaterial = m.duplicate(); n.shader = _da_frente[sh]; _da_frente[m] = n; return n
+func _por_a_frente(g: GeometryInstance3D) -> void:
+	if g is MeshInstance3D: for s in (g as MeshInstance3D).get_surface_override_material_count(): (g as MeshInstance3D).set_surface_override_material(s, a_frente((g as MeshInstance3D).get_active_material(s)))
+var _solta := [false, false]
+## A mão que toca em alguma coisa do mundo volta a obedecer à profundidade: os dedos passam por trás do que ela segura.
+func _toca_no_mundo(i: int, sim: bool) -> void:
+	if _solta[i] == sim: return
+	_solta[i] = sim; for g: GeometryInstance3D in _maos[i].find_children("*", "GeometryInstance3D", true, false): g.set_instance_shader_parameter("a_frente", 0.0 if sim else 1.0)
 var _perto := 0.0 ## parede na frente: recolhe o braço
 var _parado := 0.0
 var _ar := 0.0 ## respiração
@@ -149,7 +167,7 @@ func _ready() -> void:
 	for par: Array in [[_maos[0], PULSO], [_maos[1], PULSO], [mv, PULSO_VELHA]]: # a manga gira no pulso; os dedos são formas da luva
 		var mg: Node3D = par[0].find_child("*_manga*", true, false); var eixo := Node3D.new(); par[0].add_child(eixo); eixo.position = par[1]; mg.reparent(eixo); _mangas.append(eixo)
 		_luvas.append(par[0].find_child("*_luva*", true, false)); _dedos.append(PackedFloat32Array([0, 0, 0, 0, 0]))
-	for g: GeometryInstance3D in _mao.find_children("*", "GeometryInstance3D", true, false): g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; g.layers = CAMADA_MAO
+	for g: GeometryInstance3D in _mao.find_children("*", "GeometryInstance3D", true, false): g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; g.layers = CAMADA_MAO; _por_a_frente(g)
 	lanterna.light_color = Color(1.0, 0.66, 0.34); lanterna.omni_range = 24.0; lanterna.omni_attenuation = 0.75; lanterna.shadow_enabled = true; lanterna.shadow_bias = 0.05; lanterna.light_size = 0.03; lanterna.light_volumetric_fog_energy = 0.20; lanterna.light_cull_mask = 0xFFFFF & ~CAMADA_MAO; lanterna.position = Vector3(0, -0.165, 0); _lampiao.add_child(lanterna)
 	_halo.light_color = Color(1.0, 0.62, 0.30); _halo.omni_range = 1.4; _halo.omni_attenuation = 0.8; _halo.position = Vector3(0, -0.165, 0); _halo.light_volumetric_fog_energy = 0.0; _halo.light_cull_mask = CAMADA_MAO; _lampiao.add_child(_halo)
 	_rebate.light_color = Color(0.86, 0.90, 1.0); _rebate.omni_range = 1.6; _rebate.omni_attenuation = 0.6; _rebate.light_energy = 0.30; _rebate.light_specular = 0.3; _rebate.light_volumetric_fog_energy = 0.0; _rebate.light_cull_mask = CAMADA_MAO; _rebate.position = Vector3(-0.42, 0.34, -0.12); _mao.add_child(_rebate) # claridade da neve, rasante: é ela que mostra a trama do pano
@@ -308,7 +326,10 @@ func _camera(dt: float) -> void:
 func _mexer_braco(dt: float, c: float, lado: float, lv: Vector3) -> void:
 	var acesa := velha_ligada if na_velha else lanterna_ligada; var t := Ilha.tempo; var corr := smoothstep(ANDAR * 1.15, CORRER, lv.length()); var a := minf(_amp, 1.0) * lerpf(1.0, 1.75, corr)
 	var o := camera.global_position; var b := camera.global_basis; var r := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(o, o + b * Vector3(0.24 * _lado, -0.16, -1.05), 1))
-	var pt := 0.0 if r.is_empty() else smoothstep(1.05, 0.45, o.distance_to(r.position)); _perto = lerpf(_perto, pt, 1.0 - exp(-dt * (16.0 if pt > _perto else 6.0))); # recolhe depressa, solta sem pressa
+	var pt := 0.0 if r.is_empty() else smoothstep(1.05, 0.45, o.distance_to(r.position))
+	var ld := o + b * Vector3(0.46 * _lado, -0.30, -0.42); var rl := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(o, ld, 1)); if rl: pt = maxf(pt, 0.85 * smoothstep(1.0, 0.55, o.distance_to(rl.position) / o.distance_to(ld))) # a parede do lado também empurra o braço
+	for i in 2: _toca_no_mundo(i, _porta != null and i == _ab_mao or _tem_dada and i == 1)
+	_perto = lerpf(_perto, pt, 1.0 - exp(-dt * (16.0 if pt > _perto else 6.0))) # recolhe depressa, solta sem pressa
 	_parado = _parado + dt if _amp < 0.08 and _giro_v.length() < 0.25 else maxf(_parado - dt * 6.0, 0.0); var desc := smoothstep(2.5, 6.0, _parado)
 	var gv := _giro_v.clamp(Vector2(-6, -6), Vector2(6, 6)); var pit := camera.rotation.x; _passar(dt, corr); gv.x *= _lado; lv.x *= _lado; lado *= _lado # daqui para baixo é a conta da mão direita; a esquerda é o espelho
 	# as molas só respondem ao que é de repente (virar, parar, parede). A passada NÃO passa por elas: no mesmo ritmo, uma alimenta a outra e o braço rebola
@@ -508,6 +529,7 @@ func _process(dt: float) -> void:
 	_rebate.light_energy = lerpf(0.10, 0.34, maxf(_chama, _fil * 0.55)) * (0.92 + 0.08 * n) * (1.0 - 0.55 * _ab_pega); _halo.omni_range = 1.4 + 0.9 * _ab_pega # a mão que vai longe pega menos claridade e mais fogo
 	lanterna.position = Vector3(sin(t * 7.1) * 0.006, -0.165 + sin(t * 11.0) * 0.004, sin(t * 8.7 + 2.0) * 0.006) # as sombras tremem junto
 	if _perto > 0.02: lanterna.global_position = lanterna.global_position.lerp(camera.to_global(Vector3(0.10, -0.22, 0.06)), _perto) # de cara na parede, a chama não pode ir parar do outro lado dela
+	var ol := camera.global_position; var rz := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(ol, lanterna.global_position, 1)); if rz: lanterna.global_position = rz.position.lerp(ol, 0.35) # nem de lado
 	lanterna.light_volumetric_fog_energy = lerpf(0.20, 0.045, smoothstep(6.0, 1.5, Ilha.altura(global_position.x, global_position.z)) if not coberto else 0.0) # na praia a névoa é tão densa que o lampião cegaria
 	_camera(dt); _pilha(dt); _balancar(minf(dt, 0.05))
 	var quer := -7.0 if cansado else lerpf(-60.0, -13.0, smoothstep(0.65, 0.1, folego)); _respira.volume_db = move_toward(_respira.volume_db, quer, dt * 45.0); if _respira.volume_db > -45.0 and not _respira.playing: _respira.play()

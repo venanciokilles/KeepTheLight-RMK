@@ -26,14 +26,14 @@
 "h3": {
 "quem": "HARLAN",
 "fita": false,
-"pt": "Marrow... Eu conheço esse nome. Você perdeu uma menina aqui. June, não era?",
-"en": "Marrow... I know that name. You lost a girl out here. June, wasn't it?"
+"pt": "Marrow... Eu conheço esse nome. Você perdeu uma menina aqui. June, não era? E mesmo assim pediu pra vir pra cá.",
+"en": "Marrow... I know that name. You lost a girl out here. June, wasn't it? And you still asked for this post."
 },
 "e19": {
 "quem": "ELLIS",
 "fita": false,
-"pt": "Acharam o barco. Foi só isso que acharam.",
-"en": "They found the boat. That's all they ever found."
+"pt": "Procuraram por uma semana. Nunca acharam ela.",
+"en": "They searched for a week. They never found her."
 },
 "h6": {
 "quem": "HARLAN",
@@ -206,13 +206,13 @@
 "n5": {
 "quem": "NORA",
 "fita": false,
-"pt": "Não tem mais ninguém nessa rocha, Ellis. O que ela estava vestindo?",
+"pt": "Não tem mais ninguém nessa rocha, Ellis. O que a menina estava vestindo?",
 "en": "There's no one else on that rock, Ellis. What was she wearing?"
 },
 "e9": {
 "quem": "ELLIS",
 "fita": false,
-"pt": "...Eu não disse que era ela.",
+"pt": "...Eu não disse que era uma menina.",
 "en": "...I didn't say it was a she."
 },
 "e10": {
@@ -302,8 +302,8 @@
 "e47": {
 "quem": "ELLIS",
 "fita": false,
-"pt": "O que você fez, Arthur? O que você fez?",
-"en": "What did you do, Arthur? What did you do?"
+"pt": "O que você fez, Arthur? O que você fez? ...June. Eu tô indo, June.",
+"en": "What did you do, Arthur? What did you do? ...June. I'm coming, June."
 },
 "j20": {
 "quem": "JUNE",
@@ -344,8 +344,8 @@
 "j25": {
 "quem": "JUNE",
 "fita": false,
-"pt": "Eu contei as luzes, como sempre. Cheguei até mil. E aí eu achei que você tinha parado de procurar.",
-"en": "I counted the lights, like always. I got to a thousand. And then I thought you stopped looking."
+"pt": "Eu contei as luzes, como sempre. Cheguei até mil, um montão de vezes. Aí ficou tudo escuro. E eu achei que você tinha parado de procurar.",
+"en": "I counted the lights, like always. I got to a thousand, lots of times. Then it went dark. And I thought you stopped looking."
 },
 "e34": {
 "quem": "ELLIS",
@@ -368,8 +368,8 @@
 "j26": {
 "quem": "JUNE",
 "fita": false,
-"pt": "Você achou a minha capa!",
-"en": "You found my coat!"
+"pt": "Você achou a minha capa! Ele tinha pegado. Ele põe ela nas pedras quando quer que alguém venha.",
+"en": "You found my coat! It took it from me. It puts it on the rocks when it wants somebody to come."
 },
 "j12": {
 "quem": "JUNE",
@@ -488,8 +488,8 @@
 "p4": {
 "quem": "PELL",
 "fita": true,
-"pt": "Se você jogar a lâmpada na queima total, acho que ele morre. Acho que ele PODE morrer. Mas tinha a voz da Mary. Deus me perdoe, era igualzinho à Mary... e eu não consegui puxar a alavanca. Seja melhor do que eu.",
-"en": "If you throw the lamp to full burn, I think it dies. I think it CAN die. But it sounded like Mary. God forgive me, it sounded just like Mary... and I couldn't pull the lever. Be better than me."
+"pt": "Tira o pino da alavanca vermelha e joga a lâmpada na queima total. Acho que ele morre. Acho que ele PODE morrer. Mas tinha a voz da Mary. Deus me perdoe, era igualzinho à Mary... e eu não consegui puxar. Seja melhor do que eu.",
+"en": "Take the pin out of the red lever and throw the lamp to full burn. I think it dies. I think it CAN die. But it sounded like Mary. God forgive me, it sounded just like Mary... and I couldn't pull it. Be better than me."
 },
 "p5": {
 "quem": "PELL",
@@ -878,35 +878,15 @@
 "pt": "Tem alguém aí?",
 "en": "Is somebody there?"
 },
-"r_pell": {
-"quem": "ELLIS",
-"pt": "Ah, Arthur.",
-"en": "Oh, Arthur."
-},
-"r_janelas": {
-"quem": "ELLIS",
-"pt": "Eu não deixei luz acesa aí.",
-"en": "I didn't leave a light on in there."
-},
 "r_so_frio": {
 "quem": "ELLIS",
 "pt": "É só o frio.",
 "en": "It's just the cold."
 },
-"r_segura": {
-"quem": "ELLIS",
-"pt": "Eu tô aqui. Segura firme.",
-"en": "I'm here. Hold tight."
-},
 "s_mao": {
 "quem": "JUNE",
 "pt": "Pai! A minha mão!",
 "en": "Dad! My hand!"
-},
-"s_devagar": {
-"quem": "JUNE",
-"pt": "Devagar, pai. A minha perna é mais curta.",
-"en": "Slow down, Dad. My legs are shorter."
 },
 "e60": {
 "quem": "ELLIS",
@@ -915,8 +895,8 @@
 },
 "j60": {
 "quem": "JUNE",
-"pt": "E você, pai?",
-"en": "What about you, Dad?"
+"pt": "Eu não sinto mais frio. E você, pai?",
+"en": "I don't get cold anymore. What about you, Dad?"
 },
 "e61": {
 "quem": "ELLIS",
@@ -948,29 +928,26 @@
 "pt": "Aponta pra lá, pai! Pra lá!",
 "en": "Point it over there, Dad! Over there!"
 },
-"s_pedras": {
-"quem": "JUNE",
-"pt": "Você conhece essa música? É a nossa.",
-"en": "You know this song? It's ours."
-},
 "s_perto": {
 "quem": "JUNE",
 "pt": "Pai, ele tá chegando.",
 "en": "Dad, it's getting close."
 },
-"n_escada": {
-"quem": "NORA",
-"pt": "Devagar na escada, querido. Você está tão cansado.",
-"en": "Easy on the stairs, sweetheart. You're so tired."
+"e62": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "...June? Não. É só o vento.",
+"en": "...June? No. It's just the wind."
 },
-"n_quieto": {
-"quem": "NORA",
-"pt": "Ellis? Você ficou quieto.",
-"en": "Ellis? You've gone quiet."
+"e63": {
+"quem": "ELLIS",
+"fita": false,
+"pt": "Não tinha ninguém dentro. A capa... tava vazia.",
+"en": "There was nobody in it. That coat... was empty."
 },
-"c_june": {
-"quem": "???",
-"pt": "Ju... ni... nha.",
-"en": "June... bug."
+"r_pilha": {
+"quem": "ELLIS",
+"pt": "Sem pilha.",
+"en": "Dead batteries."
 }
 }

@@ -8,6 +8,7 @@ global uniform float tempestade;
 uniform sampler2D alturas : filter_linear, repeat_disable;
 uniform sampler2D mascara : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform mat4 barco_inv; // dentro do casco não tem mar
+uniform vec4 pas[2]; // as pás dos remos: xz no mundo, força da espuma, idade do redemoinho
 uniform sampler2D profundidade : hint_depth_texture, filter_nearest;
 varying vec3 pm; varying float crista; varying float fundo; varying float quebra;
 float leito(vec2 p) { vec2 u = p / 320.0 + 0.5; float h = texture(alturas, u).r; vec2 b = abs(p) / 160.0; return mix(h, -15.0, smoothstep(0.9, 1.0, max(b.x, b.y))); }
@@ -38,6 +39,7 @@ void fragment() {
 	for (int i = 0; i < N_ONDAS; i++) { float k = 6.28318 / ONDAS[i].z; float f = k * dot(ONDAS[i].xy, p) - sqrt(9.8 * k) * t; s -= ONDAS[i].xy * k * ONDAS[i].w * at * sin(f) * smoothstep(ONDAS[i].z * 14.0, ONDAS[i].z * 5.0, length(VERTEX)); }
 	float dist = length(VERTEX); float perto = smoothstep(70.0, 8.0, dist);
 	vec2 m = incl(p * 0.045 + vec2(t * 0.016, -t * 0.024), t, 0.004) * 3.2 + incl(p * 0.13 - vec2(t * 0.03, t * 0.021), t, 0.005) * 1.9 * perto; m += pingos(p, t, 0.2 + tempestade) * 0.07 * perto * (0.3 + tempestade);
+	for (int i = 0; i < 2; i++) { vec2 vp = p - pas[i].xy; float dp = length(vp) + 1e-3; s += vp / dp * sin(dp * 17.0 - t * 8.0) * exp(-dp * 1.5) * pas[i].z * 0.30; } // o anel que cada remada abre
 	vec3 n = normalize(vec3(-s.x + m.x * 0.55, 1.0, -s.y + m.y * 0.55));
 	// espuma: cristas que quebram, rastros e arrebentação
 	float r1 = texture(mascara, p * 0.055 + vec2(t * 0.012, -t * 0.02)).g; float r2 = trama(p.yx * 0.21 - vec2(t * 0.021, 0.0)); vec2 pg = mat2(vec2(0.82, 0.57), vec2(-0.57, 0.82)) * p; float longe = smoothstep(30.0, 95.0, -VERTEX.z); r2 = mix(r2, texture(mascara, pg * 0.037 - vec2(t * 0.009, 0.0)).g, longe); float rn = r1 * 0.6 + r2 * 0.4; // ao longe a trama miúda repetiria em xadrez
@@ -48,6 +50,7 @@ void fragment() {
 	float fino = trama(p * 0.61 + vec2(t * 0.03, t * 0.05)) * 0.60 + trama(pg * 1.43 - vec2(t * 0.06, 0.0)) * 0.40; fino = mix(fino, texture(mascara, pg.yx * 0.021 + 0.4).g, longe); float renda = smoothstep(0.47, 0.66, r2 * 0.55 + fino * 0.45);
 	es += smoothstep(0.62, 0.95, quebra) * smoothstep(0.30, 0.52, fino) * 0.95; es += smoothstep(0.12, 0.75, quebra) * renda * 0.65; // lábio da onda e renda que escorre dele
 	float raso = smoothstep(2.6, 0.2, fundo) * smoothstep(-1.0, 0.0, fundo); es += raso * renda * (0.25 + 0.35 * pul); es += smoothstep(0.30 + pul * 0.35, 0.03, funda) * smoothstep(0.36, 0.60, r2 * 0.5 + fino * 0.5) * 0.8; // sobra na areia
+	for (int i = 0; i < 2; i++) { if (pas[i].z < 0.01) continue; float dp = length(p - pas[i].xy); float ra = 0.20 + pas[i].w * 0.34; es += pas[i].z * (smoothstep(ra * 1.25, ra * 0.55, dp) * smoothstep(0.34, 0.60, fino * 0.6 + r2 * 0.4) * 0.9 + smoothstep(0.10, 0.0, abs(dp - ra)) * 0.35); }
 	es = clamp(es, 0.0, 1.0);
 	vec3 V = normalize((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz); float gume = pow(clamp(1.0 - dot(n, V), 0.0, 1.0), 3.0);
 	vec3 cor = mix(vec3(0.004, 0.011, 0.014), vec3(0.016, 0.040, 0.042), clamp(crista * 0.7 + pm.y * 0.12 + 0.2, 0.0, 1.0)); cor = mix(cor, vec3(0.050, 0.055, 0.042), smoothstep(4.0, 0.0, fundo) * 0.7);

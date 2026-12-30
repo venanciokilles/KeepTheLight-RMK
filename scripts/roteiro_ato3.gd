@@ -173,10 +173,10 @@ func _solta_do_casaco() -> void:
 
 func _ja_deu() -> void: jg.sem_casaco = true; june.por_casaco()
 
-## Ela para, de costas, olhando a neve cair, e treme. Ele pousa o lampião, tira o casaco e põe nos ombros dela.
+## Ela para, de costas, olhando a neve cair de vestido e braços de fora. Não treme. Ele pousa o lampião, tira o casaco e põe nos ombros dela.
 func _da_casaco() -> void:
 	var u := june; calma = 1.3; jg.travado = true; dar_as_maos(false); u.modo = June.VAI; u.rapidez = 0.75; var ceu := jg.to_global(Vector3(-0.5, 3.6, -5.0)); u.destino = jg.to_global(Vector3(-0.04, 0, -0.98)); u.cara = {"medo": 0.0, "dor": 0.0, "sorriso": 0.45}
-	encara(func() -> Vector3: return u.cabeca() + Vector3(0, 0.05, 0), 4.0, 1.4); await seg(1.5); u.olhar = ceu; await conversa(["s_neve", 1.2]); create_tween().tween_property(u, "frio", 1.0, 1.4); u.cara.sorriso = 0.1; await seg(1.8)
+	encara(func() -> Vector3: return u.cabeca() + Vector3(0, 0.05, 0), 4.0, 1.4); await seg(1.5); u.olhar = ceu; await conversa(["s_neve", 1.2]); u.cara.sorriso = 0.2; await seg(2.2)
 	# o lampião no chão
 	var pl := jg.to_global(Vector3(0.52, 0, -0.72)); pl.y = Ilha.altura(pl.x, pl.z); create_tween().set_trans(Tween.TRANS_SINE).tween_property(jg, "agacha", 0.6, 1.0); encara(func() -> Vector3: return pl + Vector3(0, 0.35, 0), 0.9, 1.8); await seg(1.0)
 	jg.sem_luz = true; var la := por("lampiao_solto", self, pl, Vector3(0, 25, 0), true); var fo: OmniLight3D = mundo._lampiao(la, Vector3(0, 0.15, 0), 1.5, 8.0, true, false, ""); fo.shadow_enabled = true; Voz.som("lata", la, -10.0, 3.0, 0.7)
@@ -188,7 +188,7 @@ func _da_casaco() -> void:
 	var pulso := Node3D.new(); direita.add_child(pulso); pulso.position = Jogador.PULSO; (direita.find_child("*_manga*", true, false) as Node3D).reparent(pulso); _segura_casaco(m, direita, pulso); await quadro(); u.por_casaco(true); u.casaco.maos = [m.oe, m.od] as Array[Vector3]; jg.mao_nua = true; jg.segurando_mao = 1.0
 	var w := create_tween().set_trans(Tween.TRANS_SINE).set_parallel(); w.tween_method(func(v: Vector3) -> void: m.e = v; m.d = v * Vector3(-1, 1, 1), Vector3(-0.24, 0.55, -0.20), Vector3(-0.27, 1.27, -0.50), 1.5); Voz.som("casaco_1", jg, -3.0); await w.finished; await seg(0.5); Voz.falar("e60")
 	# por cima dos ombros dela
-	w = create_tween().set_trans(Tween.TRANS_SINE).set_parallel(); w.tween_property(u.casaco, "veste", 1.0, 2.4); w.tween_method(func(k: float) -> void: m.k = k, 0.0, 1.0, 2.2); await seg(1.2); Voz.som("casaco_3", u, -2.0); create_tween().tween_property(u, "frio", 0.0, 1.8); await seg(1.5); jg.tremer(0.05); await seg(0.7)
+	w = create_tween().set_trans(Tween.TRANS_SINE).set_parallel(); w.tween_property(u.casaco, "veste", 1.0, 2.4); w.tween_method(func(k: float) -> void: m.k = k, 0.0, 1.0, 2.2); await seg(1.2); Voz.som("casaco_3", u, -2.0); await seg(1.5); jg.tremer(0.05); await seg(0.7)
 	# ela puxa as beiradas, fecha com os braços e se vira
 	Voz.som("casaco_2", u, -5.0); create_tween().set_trans(Tween.TRANS_SINE).tween_property(u.casaco, "fecha", 1.0, 2.0); await seg(0.9); m.solta = true; w = create_tween().set_trans(Tween.TRANS_SINE); w.tween_method(func(k: float) -> void: m.vai = k, 0.0, 1.0, 1.1); u.olhar = func() -> Vector3: return jg.camera.global_position
 	var vira := jg.global_position - u.global_position; create_tween().set_trans(Tween.TRANS_SINE).tween_property(u, "giro", u.giro + wrapf(atan2(vira.x, vira.z) - 0.12 - u.giro, -PI, PI), 1.7)

@@ -1,7 +1,7 @@
 # Keep the Light
 
 Um conto de Carrow Rock: terror e luto em primeira pessoa, numa ilha com um farol apagado. A história tem 12 cenas e três finais.
-Falas em português, com textos e legendas em português e inglês.
+Vozes em inglês, com textos e legendas em português e inglês.
 
 ## Como abrir
 
@@ -27,10 +27,11 @@ Falas em português, com textos e legendas em português e inglês.
 - `mundo/`: o terreno, os textos e as falas
 - `modelos/`, `texturas/`, `materiais/`, `sons/`, `interface/`: o que aparece e o que se ouve
 - `arte/`: os programas em Python e Blender que geram os modelos, as texturas e os sons
+- `tools/audio-gen/`: o gerador local de vozes e efeitos (veja o `README.md` de lá)
 - `ferramentas/`: testes automáticos e o robô que joga por roteiro (veja `ferramentas/COMO_TESTAR.md`)
 
 ## Créditos
 
 Texturas de base: Poly Haven e ambientCG, licença CC0 (lista em `texturas/CREDITOS.txt`).
 
-Os modelos de June, Ellis, Harlan e Pell foram gerados com o [Meshy](https://www.meshy.ai/) e ajustados no Blender. As vozes e parte dos sons foram feitas com o [ElevenLabs](https://elevenlabs.io/).
+Os modelos de June, Ellis, Harlan e Pell foram gerados com o [Meshy](https://www.meshy.ai/) e ajustados no Blender. As vozes são geradas por computador: Ellis, Nora, Harlan e a criatura com vozes da biblioteca do [ElevenLabs](https://elevenlabs.io/); June e Pell com o [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), criadas do zero e rodando no próprio computador (veja `tools/audio-gen/`). Parte dos sons também foi feita com o ElevenLabs.

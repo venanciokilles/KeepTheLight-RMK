@@ -53,5 +53,5 @@ Regra do projeto: toda fase pronta é jogada do começo ao fim gravando, e o que
 - `boneco modelo altura distância giro`: retrato de um personagem na luz do jogo. `bicho ...`: a criatura sozinha.
 - `ferramentas/testar.sh`: rotas, portas, a trava da história, a tradução, a escolha e os três finais, em uns 60 segundos.
 
-Textos em inglês: `mundo/textos.json` (tela) e `mundo/falas.json` (legendas). As vozes são em português nos dois idiomas.
+Textos em inglês: `mundo/textos.json` (tela) e `mundo/falas.json` (legendas). As vozes são em inglês nos dois idiomas.
 Nada que os testes fazem mexe na noite guardada de quem joga.

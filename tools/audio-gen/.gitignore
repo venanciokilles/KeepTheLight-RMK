@@ -1,0 +1,4 @@
+.venv*/
+.modelos/
+.torch.txt
+__pycache__/

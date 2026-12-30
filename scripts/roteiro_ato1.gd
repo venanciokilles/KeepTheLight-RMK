@@ -7,7 +7,7 @@ var bc: BarcoCena
 # ------------------------------------------------------------------ 1. a travessia
 func cena_1() -> void:
 	tela.preto = 1.0; Ilha.tempestade = 0.30; Ilha.tempestade_alvo = 0.30; mundo.lampiao_cais(false)
-	bc = BarcoCena.new(); add_child(bc); bc.montar(mundo, Vector3(9, 0, 318), PI / 2); bc.rumo = Vector3(-0.055, 0, -1).normalized(); bc.vel = 1.62
+	bc = BarcoCena.new(); add_child(bc); bc.montar(mundo, Vector3(7, 0, 282), PI / 2); bc.rumo = Vector3(-0.055, 0, -1).normalized(); bc.vel = 1.12
 	var c := entrar_em_cena(bc.casco, Vector3(-1.32, 1.17, 0.16), -PI / 2 - 0.05, 60.0); c.limite = Vector2(2.3, 0.75); Voz.fontes["HARLAN"] = _boca(bc.quem); bc.olhar = func() -> Vector3: return cena.global_position if is_instance_valid(cena) else Vector3.ZERO
 	var fim := [false]; _travessia(fim); var segura := 0.0; var passou := 0.0; var lembrou := -1.0
 	while not fim[0]:
@@ -77,7 +77,7 @@ var _da_mesa := false
 
 ## Longe, para os lados da sirene, uma criança cantarola a música que só dois conhecem.
 func _cantarola() -> void:
-	var n := Node3D.new(); add_child(n); n.global_position = jg.global_position + Vector3(6, 14, -46); await Voz.falar("j5", n, 13.0); n.queue_free()
+	var n := Node3D.new(); add_child(n); n.global_position = jg.global_position + Vector3(6, 14, -46); await Voz.falar("j5", n, 13.0); n.queue_free(); await seg(1.4); await ate(func() -> bool: return Voz.livre()); await conversa(["e62"])
 
 var _lata: Node3D
 func lata() -> void:
@@ -94,6 +94,11 @@ func cena_5() -> void:
 
 # ------------------------------------------------------------------ 6. o farol
 var _olhou := 0.0
+## O gravador do Pell já está lá em cima, ao lado da alavanca, mas mudo: só volta a falar com as pilhas do rádio de mão.
+var _muda: Array[Node] = []
+func fita_muda() -> void:
+	var g := por("toca_fitas", mundo.farol, FITA_DO_ALTO, Vector3(0, 78, 0), true); var i := toque(g, Vector3(0, 0.05, 0), Vector3(0.26, 0.16, 0.34), "Ouvir a fita", func() -> void: Ilha.aviso.emit("As pilhas acabaram."); Voz.reagir("r_pilha", 0.5)); i.atras_nao = true; _muda.append(g)
+const FITA_DO_ALTO := Vector3(-0.42, 23.35, -2.22) ## a última fita do Pell, ao lado da alavanca
 func cena_6() -> void:
 	_fogao_de_volta(); if Ilha.objetivo != "Suba o farol e acenda a lâmpada": objetivo("Suba o farol e acenda a lâmpada")
 	gravador(mundo.farol, Vector3(-1.72, 0.80, -1.72), 38.0, ["p2"], &"x_p2")
@@ -103,11 +108,31 @@ func cena_6() -> void:
 	while true:
 		await quadro(); _ver_figura(get_process_delta_time())
 		if fala[0] == 0 and _olhou > 0.9: fala[0] = 1; mundo.farol.segura = true; _grita(fala)
-		if fala[0] == 2 and not mundo.farol.ilumina(mundo.figura.global_position): break
-	jg.foco = 0.0; mundo.figura_presente = false; Ilha.marcar(&"viu_figura"); chiado(false); Voz.som("radio_estatica", radio, -16.0, 2.0); await seg(4.0)
-func _grita(f: Array) -> void: objetivo(""); await conversa(["e8", 0.5]); chiado(true); await seg(0.5); await conversa(["n5", 0.9, "e9", 1.0]); mundo.farol.segura = false; f[0] = 2
+		if fala[0] == 2: break
+	await _cai_a_capa(); jg.foco = 0.0; mundo.figura_presente = false; Ilha.marcar(&"viu_figura"); mundo.farol.segura = false; chiado(false); Voz.som("radio_estatica", radio, -16.0, 2.0); await seg(1.6); await conversa(["e63"]); await seg(2.0)
+func _grita(f: Array) -> void: objetivo(""); await conversa(["e8", 0.5]); chiado(true); await seg(0.5); await conversa(["n5", 0.9, "e9", 1.4]); f[0] = 2
 
-## A figura precisa ser vista de verdade: na mira, com o facho em cima. Na passada seguinte, só resta a capa.
+## Não era ninguém. Uma coisa comprida segurava a capa pelo capuz, para que alguém viesse; o facho dói, ela larga e volta para a água.
+func _cai_a_capa() -> void:
+	var cam := jg.camera; var paciencia := 9.0; var fig: Node3D = mundo.figura
+	while paciencia > 0.0 and not (_na_mira and mundo.farol.ilumina(fig.global_position)): paciencia -= get_process_delta_time() * Voz.ritmo; _ver_figura(get_process_delta_time()); await quadro()
+	create_tween().tween_property(self, "_aperta", 3.4, 1.2 / Voz.ritmo).set_trans(Tween.TRANS_SINE); await _espera_vendo(1.5); var de := fig.global_position; var f := de - mundo.farol.global_position; f = Vector3(f.x, 0, f.z).normalized(); var l := Vector3(-f.z, 0, f.x)
+	var b: Criatura = call("soltar", de + f * 0.95 + l * 0.55, Criatura.PARADA); b.presenca = 0.0; b.apagada = true; b._br = 0.0; b.afunda = 1.5; b.mansa = true; b.ereto = 0.25; b.ereto_alvo = 0.25; b._mp = 1.0
+	var topo := func() -> Vector3: return fig.global_transform * Vector3(0, 1.30, 0.02)
+	var fim := [false]; _fica_olhando(fim)
+	var w := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT); w.tween_property(b, "afunda", 0.12, 1.5 / Voz.ritmo); w.parallel().tween_property(fig, "position:y", fig.position.y + 0.34, 1.7 / Voz.ritmo).set_delay(0.5 / Voz.ritmo) # ergue a capa vazia, como quem mostra
+	var t := 0.0
+	while t < 4.4: t += get_process_delta_time() * Voz.ritmo; b.mao_em = topo.call(); fig.rotation.z = sin(t * 2.6) * 0.10; await quadro()
+	b.mansa = false; b.furia = 1.0; b.mao_em = null; Voz.som("grito", b, 9.0, 26.0); w = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); w.tween_property(fig, "position:y", mundo.capa.position.y - 0.30, 0.55 / Voz.ritmo); w.parallel().tween_property(fig, "scale:y", 0.12, 0.6 / Voz.ritmo); w.parallel().tween_property(fig, "rotation:z", 0.0, 0.3 / Voz.ritmo)
+	await seg(0.75); b.furia = 0.0; b.destino = Vector3(-142.0, 0, de.z + 6.0); b.rapidez = 6.5; b.modo = Criatura.GUIADA; w = create_tween(); w.tween_property(b, "afunda", 2.2, 2.0 / Voz.ritmo).set_delay(2.2 / Voz.ritmo); fig.visible = false; mundo.capa.visible = true; await seg(4.4); fim[0] = true; b.visible = false; b.modo = Criatura.PARADA; b.afunda = 0.0; b.apagada = false; b.ereto_alvo = 0.0; fig.scale.y = 1.0; fig.position.y = mundo.capa.position.y - 0.36
+func _espera_vendo(t: float) -> void:
+	while t > 0.0: t -= get_process_delta_time() * Voz.ritmo; _ver_figura(get_process_delta_time()); await quadro()
+func _fica_olhando(fim: Array) -> void:
+	while not fim[0] and is_inside_tree(): _ver_figura(get_process_delta_time()); await quadro()
+
+## A figura precisa ser vista de verdade: na mira, com o facho em cima.
+var _na_mira := false
+var _aperta := 8.0 ## quanto ele aperta os olhos; quando a capa se ergue sozinha, não consegue mais desviar
 func _ver_figura(dt: float) -> void:
 	# só de cima, do lado de fora e sem parede no meio; do chão ela não está lá
 	var no_alto := clima.dentro < 0.1 and jg.global_position.y > 43.0; mundo.figura_presente = no_alto or jg.global_position.y > 40.0
@@ -115,6 +140,7 @@ func _ver_figura(dt: float) -> void:
 	var alvo := mundo.figura.global_position + Vector3(0, 0.7, 0); var cam := jg.camera; var d := (alvo - cam.global_position).normalized(); var na_mira := -cam.global_basis.z.dot(d) > 0.95; var luz := mundo.farol.ilumina(alvo)
 	# começa depois do corrimão: ele é vazado, dá para ver por cima e entre as barras
 	if na_mira: var r := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(cam.global_position + d * 1.7, alvo, 1)); na_mira = r.is_empty() or r.position.distance_to(alvo) < 3.0
-	jg.foco = 0.0 if not na_mira else 15.0 if luz else 32.0 # aperta os olhos; quando o facho sai, a vista abre
+	_na_mira = na_mira; mundo.figura.rotation.x = sin(Ilha.tempo * 1.3) * 0.045 # de pé, mas mole: balança como roupa no varal
+	jg.foco = 0.0 if not na_mira else _aperta if luz else 32.0 # aperta os olhos; quando o facho sai, a vista abre
 	mundo.brilho_figura.light_energy = move_toward(mundo.brilho_figura.light_energy, 60.0 if luz else 0.0, dt * 90.0)
 	if na_mira and luz: _olhou += dt

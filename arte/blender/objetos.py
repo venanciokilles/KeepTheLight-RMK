@@ -225,11 +225,11 @@ def barco_remo():
 @objeto
 def remo():
     """origem na forquilha; +X = para fora, para a pá; -X = punho"""
-    k=Peca('remo',9); k.torno([(1e-5,-.72),(.0165,-.72),(.0185,-.70),(.0165,-.60),(.0225,-.57),(.0265,-.2),(.0265,.2),(.021,1.0),(.018,1.18)],12,(0,0,0),'madeira_moldura',T=M.Rotation(rad(90),4,'Y')); k.torno([(.0285,-.09),(.0305,-.085),(.0305,.085),(.0285,.09)],14,(0,0,0),'couro',T=M.Rotation(rad(90),4,'Y'))
+    k=Peca('remo',9); k.torno([(1e-5,-.62),(.0165,-.62),(.0185,-.60),(.0165,-.46),(.0225,-.42),(.0265,-.2),(.0265,.2),(.021,1.15),(.018,1.44)],12,(0,0,0),'madeira_moldura',T=M.Rotation(rad(90),4,'Y')); k.torno([(.0285,-.09),(.0305,-.085),(.0305,.085),(.0285,.09)],14,(0,0,0),'couro',T=M.Rotation(rad(90),4,'Y'))
     vs=[];n=8
     for sx in(1,-1):
         for i in range(n+1):
-            u=i/n; w=.018+.062*min(1,u*2.2)**.7*(1 if u<.94 else .82); [vs.append((1.05+u*.62,v*w,sx*(.016*(1-abs(v)*.55)*(1-u*.62)))) for v in(-1,-.5,0,.5,1)]
+            u=i/n; w=.018+.062*min(1,u*2.2)**.7*(1 if u<.94 else .82); [vs.append((1.31+u*.62,v*w,sx*(.016*(1-abs(v)*.55)*(1-u*.62)))) for v in(-1,-.5,0,.5,1)]
     fs=[]
     for q in(0,1):
         for i in range(n):
@@ -482,7 +482,7 @@ def _capa(nome,cai=True):
 
 @objeto
 def figura():
-    """o que se vê da galeria: uma capa amarela em pé, sem rosto"""
+    """o que se vê da galeria: a capa da June de pé, sem ninguém dentro. É a criatura que segura"""
     k=Peca('figura',21)
     def pano(perfil,n,cy=0,fundo=.74,dobras=9,tomb=0.,fase=0.):
         """perfil (raio, altura, quanto dobra); costura vertical e barra irregular"""
@@ -509,7 +509,6 @@ def figura():
     k.malha([tuple(p+V((0,.035,0))) for p in q[:-1]]+[tuple(C+V((0,.06,0)))],[[i,(i+1)%n,n] for i in range(n)],'vazio',tom=.5)
     for s_ in(-1,1): # mangas compridas demais, vazias na ponta
         k.tubo([(s_*.13,0,.965),(s_*.185,.005,.9),(s_*.225,-.005,.8),(s_*.245,-.02,.69),(s_*.255,-.04,.58),(s_*.262,-.055,.5),(s_*.258,-.058,.47)],[.05,.062,.06,.057,.062,.07,.06],16,'capa_amarela',tom=.5)
-        k.torno([(1e-5,0),(.055,.0),(.06,.03),(.05,.09),(.052,.22),(.056,.3),(1e-5,.3)],16,(s_*.085,0,-.04),'metal_vermelho',tom=.3); k.caixa((.1,.2,.05),(s_*.085,-.04,-.02),mat='metal_vermelho',ch=.02,seg=2)
     for h in(.9,.78,.66,.54): k.torno([(1e-5,.006),(.011,.005),(.014,0)][::-1],12,T=M.Translation((.03,-(.17+(.9-h)*.10),h))@M.Rotation(rad(90),4,'X'),mat='metal_escuro')
     k.salvar(centro_chuva=False,liso=80,ao=14,raio=.25)
 # ---------- achados: coisas pequenas, fora do caminho

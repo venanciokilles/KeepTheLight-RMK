@@ -6,6 +6,7 @@ const DENTRO := 150.0
 const PASSO := 0.75
 const CRESCE := 0.06
 const LONGE := 1100.0
+const TRAVESSIA := 348.0 ## para o sul a malha continua fina até aqui: é por onde o barco vem
 
 var boiando: Array[Dictionary] = []
 var casco: Node3D ## o barco amarrado: o mar não é desenhado dentro dele
@@ -21,16 +22,18 @@ func _ready() -> void:
 		x += PASSO + maxf(x - DENTRO, 0.0) * CRESCE
 	for i in range(meio.size() - 1, 0, -1): eixo.append(-meio[i])
 	eixo.append_array(meio)
-	var n := eixo.size(); var bloco := 36
-	for bz in range(0, n - 1, bloco):
-		for bx in range(0, n - 1, bloco): _bloco(eixo, bx, mini(bx + bloco, n - 1), bz, mini(bz + bloco, n - 1), mat)
+	var ez := eixo.slice(0, eixo.size() - meio.size()); x = 0.0
+	while x < LONGE: ez.append(x); x += PASSO + minf(maxf(x - DENTRO, 0.0) * CRESCE, 0.45) if x < TRAVESSIA else PASSO + (x - TRAVESSIA) * CRESCE
+	var n := eixo.size(); var nz := ez.size(); var bloco := 36
+	for bz in range(0, nz - 1, bloco):
+		for bx in range(0, n - 1, bloco): _bloco(eixo, ez, bx, mini(bx + bloco, n - 1), bz, mini(bz + bloco, nz - 1), mat)
 
-func _bloco(e: PackedFloat32Array, x0: int, x1: int, z0: int, z1: int, mat: Material) -> void:
+func _bloco(e: PackedFloat32Array, ez: PackedFloat32Array, x0: int, x1: int, z0: int, z1: int, mat: Material) -> void:
 	var w := x1 - x0 + 1; var v := PackedVector3Array(); var idx := PackedInt32Array(); var terra := PackedByteArray()
 	for j in range(z0, z1 + 1):
 		for i in range(x0, x1 + 1):
-			v.append(Vector3(e[i], 0, e[j]))
-			terra.append(1 if Ilha.altura(e[i], e[j]) > 3.4 else 0)
+			v.append(Vector3(e[i], 0, ez[j]))
+			terra.append(1 if Ilha.altura(e[i], ez[j]) > 3.4 else 0)
 	for j in z1 - z0:
 		for i in x1 - x0:
 			var a := j * w + i
@@ -40,7 +43,7 @@ func _bloco(e: PackedFloat32Array, x0: int, x1: int, z0: int, z1: int, mat: Mate
 	var ar := []; ar.resize(Mesh.ARRAY_MAX)
 	ar[Mesh.ARRAY_VERTEX] = v; ar[Mesh.ARRAY_INDEX] = idx
 	var m := ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar)
-	m.custom_aabb = AABB(Vector3(e[x0] - 6, -7, e[z0] - 6), Vector3(e[x1] - e[x0] + 12, 14, e[z1] - e[z0] + 12))
+	m.custom_aabb = AABB(Vector3(e[x0] - 6, -7, ez[z0] - 6), Vector3(e[x1] - e[x0] + 12, 14, ez[z1] - ez[z0] + 12))
 	var mi := MeshInstance3D.new(); mi.mesh = m; mi.material_override = mat; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 
