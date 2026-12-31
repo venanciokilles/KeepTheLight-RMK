@@ -97,7 +97,7 @@ func _precipitacao() -> void:
 
 func _audio() -> void:
 	# os canais estão em default_bus_layout.tres: Fora (tempo e mar), Corpo (passos, roupa, lampião), Voz (o Ellis), Mundo (máquinas, telhado e ela) e Golpe (sustos)
-	_corta = AudioServer.get_bus_effect(AudioServer.get_bus_index("Fora"), 0); _eco = AudioServer.get_bus_effect(AudioServer.get_bus_index("Corpo"), 0); _eco_voz = AudioServer.get_bus_effect(AudioServer.get_bus_index("Voz"), 0)
+	_corta = AudioServer.get_bus_effect(AudioServer.get_bus_index("Fora"), 0); _eco = AudioServer.get_bus_effect(AudioServer.get_bus_index("Corpo"), 0); _eco_voz = AudioServer.get_bus_effect(AudioServer.get_bus_index("Voz"), 0); _eco.predelay_feedback = 0.0; _eco_voz.predelay_feedback = 0.0 # a repetição curta soava metálica na voz
 	_corta.cutoff_hz = 20000.0
 	for s: Array in [["mar_aberto", "Fora"], ["vento", "Fora"], ["vento_assobio", "Fora"], ["nevasca", "Fora"], ["chuva_leve", "Fora"], ["chuva_forte", "Fora"], ["chuva_telhado", "Mundo"]]:
 		var a := AudioStreamPlayer.new(); a.stream = load("res://sons/%s.ogg" % s[0]); a.stream.loop = true; a.bus = s[1]; a.volume_db = -60; add_child(a); a.play(randf() * 6.0); _sons[s[0]] = a
